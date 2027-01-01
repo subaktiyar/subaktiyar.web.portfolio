@@ -12,6 +12,7 @@ portfolio-nextjs/
 ├── scripts/
 │   ├── clean-media.ts             # hapus file yang tidak dipakai, dijalankan cron
 │   └── setup-storage.mjs          # siapkan bucket RustFS lokal
+├── test/                          # unit test, dijalankan dengan `npm test`
 └── src/
     ├── proxy.ts                   # arahkan /studio ke /login bila tidak ada cookie
     ├── app/
