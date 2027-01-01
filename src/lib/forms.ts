@@ -44,7 +44,6 @@ function parsePeriod(value: string, ctx: z.RefinementCtx) {
   return { start, end };
 }
 const period = text.transform(parsePeriod);
-const optionalPeriod = text.transform((s, ctx) => (s ? parsePeriod(s, ctx) : null));
 
 export const slugify = (s: string) =>
   s
@@ -137,9 +136,6 @@ export const profileSchema = z
     about: required("Add something about you"),
     skills,
     cvSummary: text,
-    educationSchool: optional,
-    educationDegree: optional,
-    educationPeriod: optionalPeriod,
     website: url,
     githubUrl: url,
     linkedinUrl: url,
@@ -152,15 +148,7 @@ export const profileSchema = z
     phone: optional,
     photo: images(1),
   })
-  .transform(({ educationPeriod, skills, photo, ...rest }) => ({
-    skills,
-    photo,
-    profile: {
-      ...rest,
-      educationStartYear: educationPeriod?.start ?? null,
-      educationEndYear: educationPeriod?.end ?? null,
-    },
-  }));
+  .transform(({ skills, photo, ...profile }) => ({ skills, photo, profile }));
 
 type Parsed<T> = { data: T; errors?: undefined } | { data?: undefined; errors: Record<string, string> };
 

@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
-import { jakartaToday } from "./format";
+import { isExpired, jakartaToday } from "./format";
 
 export async function getProfile() {
   "use cache";
@@ -29,6 +29,21 @@ export async function getExperiences() {
   cacheTag("experiences");
   cacheLife("max");
   return db.experience.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+}
+
+export async function getEducations() {
+  "use cache";
+  cacheTag("educations");
+  cacheLife("max");
+  return db.education.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+}
+
+export async function getCertifications() {
+  "use cache";
+  cacheTag("certifications");
+  cacheLife("days"); // `expired` berganti tanpa deploy
+  const rows = await db.certification.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  return rows.map((c) => ({ ...c, expired: isExpired(c.expiresOn) }));
 }
 
 export async function getProject(slug: string) {

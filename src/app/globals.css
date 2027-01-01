@@ -32,7 +32,7 @@ h2{font-weight:600;font-size:24px;line-height:32px;letter-spacing:-.3px;margin-b
 .row h3{font-size:17px;line-height:28px;font-weight:600}
 .row time,.row .when{color:var(--muted);font-size:15px}
 .row p{grid-column:1;color:var(--muted);max-width:560px}
-.row .stack{font-size:15px;line-height:24px;margin-top:6px}
+.row .stack{font-size:15px;line-height:24px;margin-top:6px;overflow-wrap:anywhere}
 .job{margin-bottom:56px}
 .job .role{color:var(--ink)}
 .job ul{grid-column:1;list-style:none;max-width:580px;margin-top:10px}

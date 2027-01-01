@@ -8,7 +8,6 @@ import { auth } from "@/lib/auth";
 import { ImageUpload } from "@/components/studio/image-upload";
 import { Loading } from "@/components/studio/loading";
 import { db } from "@/lib/db";
-import { period } from "@/lib/format";
 import { requireOwner } from "@/lib/session";
 import { storageReady } from "@/lib/storage";
 import { studioImage } from "@/lib/studio-image";
@@ -36,14 +35,7 @@ async function Profile() {
           help="One group per line, like Web: TypeScript, React."
         />
         <Field name="cvSummary" label="Resume summary" value={p.cvSummary} rows={3} />
-        <Field name="educationSchool" label="School" value={p.educationSchool} />
         <div className="pair">
-          <Field name="educationDegree" label="Degree" value={p.educationDegree} />
-          <Field
-            name="educationPeriod"
-            label="Years"
-            value={p.educationStartYear && period(p.educationStartYear, p.educationEndYear)}
-          />
           <Field name="website" label="Website" type="url" value={p.website} />
           <Field name="githubUrl" label="GitHub" type="url" value={p.githubUrl} />
           <Field name="linkedinUrl" label="LinkedIn" type="url" value={p.linkedinUrl} />

@@ -1,15 +1,24 @@
 import "server-only";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
-import { period } from "./format";
-import { getExperiences, getProfile, getProjects, getSkillGroups } from "./queries";
+import { monthRange, period } from "./format";
+import {
+  getCertifications,
+  getEducations,
+  getExperiences,
+  getProfile,
+  getProjects,
+  getSkillGroups,
+} from "./queries";
 
 /** Satu sumber untuk halaman, cetak, PDF, dan Markdown */
 export async function getResume() {
-  const [profile, experiences, projects, skills] = await Promise.all([
+  const [profile, experiences, projects, skills, educations, certifications] = await Promise.all([
     getProfile(),
     getExperiences(),
     getProjects(),
     getSkillGroups(),
+    getEducations(),
+    getCertifications(),
   ]);
   const current = experiences.find((e) => e.endYear === null);
   return {
@@ -39,13 +48,18 @@ export async function getResume() {
         tech: p.techStack.join(", "),
       })),
     skills: skills.map((s) => `${s.name}: ${s.items.join(", ")}`),
-    education:
-      profile.educationSchool && profile.educationStartYear
-        ? {
-            title: [profile.educationDegree, profile.educationSchool].filter(Boolean).join(", "),
-            period: period(profile.educationStartYear, profile.educationEndYear, "Present"),
-          }
-        : null,
+    education: educations.map((e) => ({
+      title: [e.degree, e.school].filter(Boolean).join(", "),
+      period: period(e.startYear, e.endYear, "Present"),
+    })),
+    certifications: certifications
+      .filter((c) => c.showInCv && !c.expired)
+      .map((c) => ({
+        title: `${c.name}, ${c.issuer}`,
+        period: monthRange(c.issuedOn, c.expiresOn),
+        credentialId: c.credentialId,
+        url: c.verifyUrl,
+      })),
   };
 }
 
@@ -69,7 +83,14 @@ export function resumeMarkdown(r: Resume) {
     if (p.tech) blocks.push(`Technologies: ${p.tech}`);
   }
   if (r.skills.length) blocks.push("## Skills", r.skills.map((s) => `- ${s}`).join("\n"));
-  if (r.education) blocks.push("## Education", `### ${r.education.title}`, r.education.period);
+  if (r.education.length) blocks.push("## Education");
+  for (const e of r.education) blocks.push(`### ${e.title}`, e.period);
+  if (r.certifications.length) blocks.push("## Certifications");
+  for (const c of r.certifications) {
+    blocks.push(`### ${c.title}`, c.period);
+    if (c.credentialId) blocks.push(`Credential ID: ${c.credentialId}`);
+    if (c.url) blocks.push(c.url);
+  }
   return blocks.join("\n\n") + "\n";
 }
 
@@ -90,7 +111,16 @@ function encodable(text: string, font: PDFFont) {
 function wrap(text: string, font: PDFFont, size: number, width: number) {
   const lines: string[] = [];
   let line = "";
-  for (const word of encodable(text, font).trim().split(" ")) {
+  for (let word of encodable(text, font).trim().split(" ")) {
+    // Kata yang lebih lebar dari halaman, misalnya link panjang, dipotong
+    while (font.widthOfTextAtSize(word, size) > width) {
+      let fit = word.length - 1;
+      while (font.widthOfTextAtSize(word.slice(0, fit), size) > width) fit--;
+      if (line) lines.push(line);
+      line = "";
+      lines.push(word.slice(0, fit));
+      word = word.slice(fit);
+    }
     const next = line ? `${line} ${word}` : word;
     if (line && font.widthOfTextAtSize(next, size) > width) {
       lines.push(line);
@@ -168,9 +198,17 @@ export async function resumePdf(r: Resume) {
   }
   if (r.skills.length) heading("Skills", 40);
   for (const s of r.skills) write(s);
-  if (r.education) {
-    heading("Education");
-    entry(r.education.title, r.education.period);
+  if (r.education.length) heading("Education");
+  for (const e of r.education) {
+    entry(e.title, e.period);
+    y -= 6;
+  }
+  if (r.certifications.length) heading("Certifications");
+  for (const c of r.certifications) {
+    entry(c.title, c.period);
+    if (c.credentialId) write(`Credential ID: ${c.credentialId}`);
+    if (c.url) write(c.url);
+    y -= 6;
   }
   return pdf.save();
 }

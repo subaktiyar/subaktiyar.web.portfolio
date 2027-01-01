@@ -64,10 +64,15 @@ async function main() {
         githubUrl: "https://github.com/bakti",
         linkedinUrl: "https://linkedin.com/in/bakti",
         xUrl: "https://x.com/bakti",
-        educationSchool: "Institut Teknologi Sepuluh Nopember",
-        educationDegree: "B.Sc. in Informatics Engineering",
-        educationStartYear: 2017,
-        educationEndYear: 2021,
+      },
+    }),
+    db.education.create({
+      data: {
+        school: "Institut Teknologi Sepuluh Nopember",
+        degree: "B.Sc. in Informatics Engineering",
+        startYear: 2017,
+        endYear: 2021,
+        position: 1,
       },
     }),
     db.skillGroup.createMany({

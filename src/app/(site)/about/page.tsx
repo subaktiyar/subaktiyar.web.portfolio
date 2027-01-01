@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Ruler } from "@/components/ruler";
-import { paragraphs, period } from "@/lib/format";
-import { getProfile, getSkillGroups } from "@/lib/queries";
+import { monthRange, paragraphs, period } from "@/lib/format";
+import { getCertifications, getEducations, getProfile, getSkillGroups } from "@/lib/queries";
 import { mediaUrl } from "@/lib/storage";
 
 export const metadata: Metadata = { title: "About" };
@@ -20,7 +20,12 @@ function altitude(p: number) {
 }
 
 export default async function About() {
-  const [profile, skills] = await Promise.all([getProfile(), getSkillGroups()]);
+  const [profile, skills, educations, certifications] = await Promise.all([
+    getProfile(),
+    getSkillGroups(),
+    getEducations(),
+    getCertifications(),
+  ]);
   return (
     <main>
       <div className="col">
@@ -70,16 +75,28 @@ export default async function About() {
           ))}
         </section>
       )}
-      {profile.educationSchool && (
-        <section className="col">
+      {educations.length > 0 && (
+        <section className="col" id="education">
           <h2>Education</h2>
-          <div className="row">
-            <h3>{profile.educationSchool}</h3>
-            {profile.educationStartYear && (
-              <span className="when">{period(profile.educationStartYear, profile.educationEndYear)}</span>
-            )}
-            {profile.educationDegree && <p>{profile.educationDegree}</p>}
-          </div>
+          {educations.map((e) => (
+            <div className="row" key={e.id}>
+              <h3>{e.school}</h3>
+              <span className="when">{period(e.startYear, e.endYear)}</span>
+              {e.degree && <p>{e.degree}</p>}
+            </div>
+          ))}
+        </section>
+      )}
+      {certifications.length > 0 && (
+        <section className="col" id="certifications">
+          <h2>Certifications</h2>
+          {certifications.map((c) => (
+            <div className="row" key={c.id}>
+              <h3>{c.verifyUrl ? <a href={c.verifyUrl}>{c.name}</a> : c.name}</h3>
+              <span className="when">{monthRange(c.issuedOn, c.expiresOn)}</span>
+              <p>{c.issuer}</p>
+            </div>
+          ))}
         </section>
       )}
     </main>

@@ -67,13 +67,35 @@ export default async function ResumePage() {
           <p key={s}>{s}</p>
         ))}
       </section>
-      {r.education && (
+      {r.education.length > 0 && (
         <section className="col">
           <h2>Education</h2>
-          <div className="row job">
-            <h3>{r.education.title}</h3>
-            <span className="when">{r.education.period}</span>
-          </div>
+          {r.education.map((e) => (
+            <div className="row job" key={e.title + e.period}>
+              <h3>{e.title}</h3>
+              <span className="when">{e.period}</span>
+            </div>
+          ))}
+        </section>
+      )}
+      {r.certifications.length > 0 && (
+        <section className="col">
+          <h2>Certifications</h2>
+          {r.certifications.map((c) => (
+            <div className="row job" key={c.title + c.period}>
+              <h3>{c.title}</h3>
+              <span className="when">{c.period}</span>
+              {c.credentialId && <p className="stack">Credential ID: {c.credentialId}</p>}
+              {c.url && (
+                <p className="stack">
+                  <a className="screen" href={c.url}>
+                    Verify
+                  </a>
+                  <span className="paper">{c.url}</span>
+                </p>
+              )}
+            </div>
+          ))}
         </section>
       )}
     </main>

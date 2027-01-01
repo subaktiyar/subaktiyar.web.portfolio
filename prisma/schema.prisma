@@ -8,6 +8,39 @@ datasource db {
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Certification {
+  id           String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name         String
+  issuer       String
+  issuedOn     DateTime  @map("issued_on") @db.Date
+  expiresOn    DateTime? @map("expires_on") @db.Date
+  credentialId String?   @map("credential_id")
+  verifyUrl    String?   @map("verify_url")
+  showInCv     Boolean   @default(false) @map("show_in_cv")
+  position     Int       @default(0)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([position, id], map: "certifications_position_idx")
+  @@map("certifications")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Education {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  school    String
+  degree    String   @default("")
+  startYear Int      @map("start_year") @db.SmallInt
+  endYear   Int?     @map("end_year") @db.SmallInt
+  position  Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([position, id], map: "educations_position_idx")
+  @@map("educations")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model Experience {
   id           String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
   organization String
@@ -64,29 +97,25 @@ model Post {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model Profile {
-  id                 Int      @id @default(1) @db.SmallInt
-  displayName        String   @map("display_name")
-  fullName           String   @map("full_name")
-  headline           String
-  intro              String
-  about              String
-  availability       String   @default("")
-  city               String
-  timezone           String   @default("Asia/Jakarta")
-  email              String
-  phone              String?
-  website            String?
-  cvSummary          String   @default("") @map("cv_summary")
-  githubUrl          String?  @map("github_url")
-  linkedinUrl        String?  @map("linkedin_url")
-  xUrl               String?  @map("x_url")
-  educationSchool    String?  @map("education_school")
-  educationDegree    String?  @map("education_degree")
-  educationStartYear Int?     @map("education_start_year") @db.SmallInt
-  educationEndYear   Int?     @map("education_end_year") @db.SmallInt
-  photoMediaId       String?  @map("photo_media_id") @db.Uuid
-  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
-  photo              Media?   @relation(fields: [photoMediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  id           Int      @id @default(1) @db.SmallInt
+  displayName  String   @map("display_name")
+  fullName     String   @map("full_name")
+  headline     String
+  intro        String
+  about        String
+  availability String   @default("")
+  city         String
+  timezone     String   @default("Asia/Jakarta")
+  email        String
+  phone        String?
+  website      String?
+  cvSummary    String   @default("") @map("cv_summary")
+  githubUrl    String?  @map("github_url")
+  linkedinUrl  String?  @map("linkedin_url")
+  xUrl         String?  @map("x_url")
+  photoMediaId String?  @map("photo_media_id") @db.Uuid
+  updatedAt    DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  photo        Media?   @relation(fields: [photoMediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
 
   @@map("profile")
 }
