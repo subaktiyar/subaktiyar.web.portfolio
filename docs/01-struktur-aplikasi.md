@@ -192,7 +192,8 @@ Aturan tampilan PDF dan cetak supaya mudah dibaca mesin ATS:
 | Kertas | A4, satu kolom, hitam putih |
 | Teks | Teks asli yang bisa diseleksi, bukan gambar |
 | Urutan | Nama dan kontak, Summary, Experience, Projects, Skills, Education, Certifications |
-| Tidak dipakai | Tabel, ikon, foto, grafik, teks di header atau footer halaman |
+| Tidak dipakai | Tabel, ikon, foto, grafik, teks di header halaman |
+| Footer halaman | Alamat resume dan `Page 1 of 2`, di cetak dan PDF. Firefox belum mendukungnya saat mencetak |
 | Kontak | Ditulis lengkap sebagai teks. Telepon dilewati bila kosong, karena PDF ini publik |
 | Proyek | Hanya yang `show_in_cv` |
 | Sertifikat | Hanya yang `show_in_cv` dan belum kedaluwarsa |

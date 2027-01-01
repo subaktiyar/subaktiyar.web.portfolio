@@ -1,6 +1,6 @@
 import "server-only";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
-import { monthRange, period } from "./format";
+import { monthRange, period, siteUrl } from "./format";
 import {
   getCertifications,
   getEducations,
@@ -9,6 +9,13 @@ import {
   getProjects,
   getSkillGroups,
 } from "./queries";
+
+/** Alamat halaman resume tanpa https://. Di komputer lokal memakai website dari Profile. */
+function pageAddress(website: string | null) {
+  const local = ["localhost", "127.0.0.1"].includes(new URL(siteUrl).hostname);
+  const { host, pathname } = new URL((local && website) || siteUrl);
+  return `${host}${pathname.replace(/\/$/, "")}/resume`;
+}
 
 /** Satu sumber untuk halaman, cetak, PDF, dan Markdown */
 export async function getResume() {
@@ -23,6 +30,7 @@ export async function getResume() {
   const current = experiences.find((e) => e.endYear === null);
   return {
     name: profile.fullName,
+    address: pageAddress(profile.website),
     role: current ? `${current.role} at ${current.organization}` : "",
     city: profile.city,
     email: profile.email,
@@ -210,5 +218,13 @@ export async function resumePdf(r: Resume) {
     if (c.url) write(c.url);
     y -= 6;
   }
+  // Kaki halaman, sama dengan aturan @page saat dicetak
+  const pages = pdf.getPages();
+  pages.forEach((p, i) => {
+    const count = `Page ${i + 1} of ${pages.length}`;
+    const size = 8;
+    p.drawText(encodable(r.address, regular), { x: mx, y: 20, size, font: regular });
+    p.drawText(count, { x: W - mx - regular.widthOfTextAtSize(count, size), y: 20, size, font: regular });
+  });
   return pdf.save();
 }

@@ -7,10 +7,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: `${(await getResume()).name} - Resume` } };
 }
 
+/** Alamat dan nomor halaman saat dicetak. Diberi nama supaya halaman lain tidak ikut memakainya. */
+const pageFooter = (address: string) => `.resume{page:resume}
+@page resume{
+  @bottom-left{content:${JSON.stringify(address).replace(/</g, "")};font:8pt Arial,Helvetica,sans-serif}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,Helvetica,sans-serif}
+}`;
+
 export default async function ResumePage() {
   const r = await getResume();
   return (
     <main className="resume">
+      <style dangerouslySetInnerHTML={{ __html: pageFooter(r.address) }} />
       <div className="col">
         <h1>{r.name}</h1>
         {r.role && <p className="lead">{r.role}</p>}
