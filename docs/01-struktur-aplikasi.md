@@ -45,6 +45,7 @@ portfolio-nextjs/
     │   └── robots.ts              # tutup /studio dan /login
     ├── components/
     │   ├── resume-actions.tsx     # client: Print dan Copy as Markdown
+    │   ├── peek-header.tsx        # client: header muncul lagi saat scroll ke atas
     │   ├── ruler.tsx              # deretan garis, menerima data lewat props
     │   ├── jakarta-clock.tsx      # client: jam pada ruler Home dan Login
     │   ├── theme-toggle.tsx       # client

@@ -19,6 +19,17 @@ nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-c
 h1{font-weight:600;font-size:52px;line-height:58px;letter-spacing:-1.3px;margin-top:112px;text-wrap:balance}
 .lead{margin-top:28px;color:var(--muted);max-width:600px}
 .lead strong,.lead a{color:var(--ink);font-weight:500}
+/* Header muncul lagi saat scroll ke atas. Garis merahnya menunjukkan posisi baca. */
+html:has(.slot){scroll-padding-top:84px}
+.read{display:none}
+.top[data-peek]{position:fixed;z-index:5;top:0;left:0;right:0;padding-bottom:9px;background:var(--bg)}
+.top[data-peek] header{height:54px;padding-top:0}
+.top[data-peek] .read{display:block;position:absolute;inset:auto 0 0;height:8px;background:repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 6px)}
+.top[data-peek] .read::after{content:"";position:absolute;bottom:0;left:calc(var(--read,0)*(100% - 2px));width:2px;height:16px;background:var(--accent)}
+.top[data-peek=in]{animation:peek-in .22s ease-out}
+.top[data-peek=off],.top[data-peek=out]{transform:translateY(-100%)}.top[data-peek=out]{animation:peek-out .18s ease-in}
+@keyframes peek-in{from{transform:translateY(-100%)}}
+@keyframes peek-out{from{transform:none}}
 .ruler{position:relative;height:120px;margin:112px 40px 0}
 .ruler i{position:absolute;bottom:0;width:2px;margin-left:-1px;background:var(--tick);transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
 .ruler i.on{background:var(--accent);height:100%}
@@ -52,7 +63,7 @@ footer .theme{margin-left:auto}
  .row{column-gap:16px}main section{margin-top:72px}
 }
 @media(max-width:345px){header{gap:10px}nav{gap:9px}}
-@media(prefers-reduced-motion:reduce){.ruler i{animation:none}}
+@media(prefers-reduced-motion:reduce){.ruler i,.top[data-peek]{animation:none}}
 
 .photo{display:block;width:min(280px,100%);height:auto;border-radius:6px;margin-bottom:40px}
 
@@ -141,7 +152,7 @@ aside nav{order:1;flex-flow:row wrap;width:100%;padding:8px 0 10px}aside nav a{w
 @media print{
  :root,[data-theme=dark]{--bg:#fff;--ink:#000;--muted:#000;--tick:#000;--accent:#000;color-scheme:light}
  body{font:10pt/1.34 Arial,Helvetica,sans-serif}
- header,footer,.get,.screen,.ruler{display:none}.paper{display:inline}
+ .slot,footer,.get,.screen,.ruler{display:none}.paper{display:inline}
  .col{width:auto}a{text-decoration:none}
  .resume h1{font-size:20pt;line-height:1.2;letter-spacing:0;margin:0}
  .resume .lead,.resume .row p{max-width:none;margin:0}
