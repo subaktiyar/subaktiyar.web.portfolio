@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { RulerHover, type Note } from "./ruler-hover";
 
 const TICKS = 171;
 const snap = (p: number) => Math.round(p * (TICKS - 1)) / (TICKS - 1);
@@ -13,12 +14,14 @@ type Props = {
   /** Garis agak tinggi, misalnya awal bulan. Selalu tampil, juga di layar kecil. */
   steps?: number[];
   labels: { at: number; text: string; detail?: string; wideOnly?: boolean }[];
+  /** Keterangan garis merah, muncul saat kursor mendekat */
+  notes?: Note[];
   flag?: { at: number; text: string };
   children?: ReactNode;
 };
 
 /** Deretan garis selebar layar. Artinya ditentukan halaman yang memakainya. */
-export function Ruler({ label, height, marks = [], steps = [], labels, flag, children }: Props) {
+export function Ruler({ label, height, marks = [], steps = [], labels, notes, flag, children }: Props) {
   const indexes = (list: number[]) => new Set(list.map((m) => Math.round(m * (TICKS - 1))));
   const on = indexes(marks);
   const step = indexes(steps);
@@ -35,11 +38,13 @@ export function Ruler({ label, height, marks = [], steps = [], labels, flag, chi
           <i
             key={i}
             className={on.has(i) ? "on" : step.has(i) ? "step" : undefined}
-            style={{
-              left: percent(p),
-              height: on.has(i) ? undefined : `${(step.has(i) ? 34 : height(p)).toFixed(2)}%`,
-              animationDelay: `${i * 3}ms`,
-            }}
+            style={
+              {
+                left: percent(p),
+                "--h": on.has(i) ? undefined : `${(step.has(i) ? 34 : height(p)).toFixed(2)}%`,
+                animationDelay: `${i * 3}ms`,
+              } as CSSProperties
+            }
           />
         );
       })}
@@ -60,6 +65,7 @@ export function Ruler({ label, height, marks = [], steps = [], labels, flag, chi
         </span>
       )}
       {children}
+      <RulerHover notes={notes} />
     </div>
   );
 }

@@ -1,13 +1,24 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./db";
+import { sunTimes } from "./daylight";
 import { isExpired, jakartaToday } from "./format";
+import { placeOf } from "./places";
 
 export async function getProfile() {
   "use cache";
   cacheTag("profile");
   cacheLife("max");
   return db.profile.findUniqueOrThrow({ where: { id: 1 }, include: { photo: true } });
+}
+
+/** Kota yang dipilih di studio, dengan jam terbit dan terbenam hari ini */
+export async function getHere() {
+  "use cache";
+  cacheTag("profile");
+  cacheLife("days");
+  const place = placeOf((await getProfile()).city);
+  return { name: place.name, timeZone: place.timeZone, sun: sunTimes(place, new Date()) };
 }
 
 export async function getSkillGroups() {

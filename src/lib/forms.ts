@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cities, placeOf } from "./places";
 
 export type FormState = { errors?: Record<string, string>; saved?: number };
 
@@ -173,12 +174,12 @@ export const profileSchema = z
     displayName: required("Add a display name"),
     fullName: required("Add your full name"),
     availability: text,
-    city: required("Add a city"),
+    city: z.enum(cities, "Choose a city"),
     email: text.pipe(z.email("Use a valid email address")),
     phone: optional,
     photo: images(1),
   })
-  .transform(({ skills, photo, ...profile }) => ({ skills, photo, profile }));
+  .transform(({ skills, photo, ...profile }) => ({ skills, photo, profile: { ...profile, timezone: placeOf(profile.city).timeZone } }));
 
 type Parsed<T> = { data: T; errors?: undefined } | { data?: undefined; errors: Record<string, string> };
 

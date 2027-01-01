@@ -47,10 +47,11 @@ portfolio-nextjs/
     │   └── robots.ts              # tutup /studio dan /login
     ├── components/
     │   ├── resume-actions.tsx     # client: Print dan Copy as Markdown
-    │   ├── site-shell.tsx         # header dan footer halaman publik
+    │   ├── site-shell.tsx         # langit, header, dan footer halaman publik
     │   ├── peek-header.tsx        # client: header muncul lagi saat scroll ke atas
     │   ├── ruler.tsx              # deretan garis, menerima data lewat props
-    │   ├── jakarta-clock.tsx      # client: jam pada ruler Home dan Login
+    │   ├── clock.tsx              # client: jam di kota pemilik, pada ruler Home dan Login
+    │   ├── use-weather.ts         # client: cuaca dari /api/weather, dipakai langit dan jam
     │   ├── theme-toggle.tsx       # client
     │   ├── day-ruler.tsx         # ruler matahari, dipakai Home dan Login
     │   └── studio/
@@ -85,7 +86,7 @@ Halaman publik membaca lewat `queries`. Halaman studio memanggil `requireOwner()
 
 ## Server dan client
 
-Semua halaman adalah Server Component. Yang perlu JavaScript di browser hanya jam Jakarta, tombol tema, pilihan resume, upload gambar, dan konfirmasi hapus.
+Semua halaman adalah Server Component. Yang perlu JavaScript di browser hanya jam, langit dan cuaca, navbar, tombol tema, pilihan resume, upload gambar, dan konfirmasi hapus.
 
 `Ruler` cukup dirender di server. Tiap halaman mengirim datanya sendiri:
 
