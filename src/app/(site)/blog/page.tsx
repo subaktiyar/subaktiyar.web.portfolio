@@ -28,6 +28,7 @@ export default async function Blog() {
           label={`${posts.length} posts placed on a timeline from ${first} to ${first + span - 1}`}
           height={() => 14}
           marks={posts.map((p) => (p.publishedOn.getTime() - start) / (end - start))}
+          notes={posts.map((p) => ({ at: (p.publishedOn.getTime() - start) / (end - start), text: p.title }))}
           labels={Array.from({ length: span }, (_, i) => ({ at: i / span, text: String(first + i) }))}
         />
       )}

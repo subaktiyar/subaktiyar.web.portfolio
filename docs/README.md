@@ -7,6 +7,7 @@ Rancangan untuk membangun desain Figma `portfolio-v1` dengan Next.js 16, Postgre
 | [01-struktur-aplikasi.md](01-struktur-aplikasi.md) | Rute, folder, alur data, cache, login |
 | [02-database.md](02-database.md) | DDL lengkap, relasi, query utama, migrasi |
 | [03-file-storage.md](03-file-storage.md) | Alur upload, aturan file, konfigurasi bucket, pembersihan |
+| [improve-01-animasi.md](improve-01-animasi.md) | Animasi: tahap 1 selesai, tahap 2 belum |
 
 ## Gambaran besar
 
