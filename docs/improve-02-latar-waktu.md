@@ -2,7 +2,7 @@
 
 Status: selesai.
 
-Halaman publik berbentuk lembar di tengah. Ruang di sekelilingnya menjadi langit yang mengikuti waktu Jakarta.
+Halaman publik berbentuk lembar di tengah. Ruang di sekelilingnya menjadi langit yang mengikuti waktu di kota pemilik. Jam di bawah ini untuk Jakarta; kota lain menyesuaikan jam terbit dan terbenamnya.
 
 ## Suasana
 
@@ -25,7 +25,7 @@ Matahari dan bulan naik di sisi kiri, lalu turun di sisi kanan, sesuai jam seben
 
 ## Catatan teknis
 
-- Batas waktu dan letak matahari dihitung di `src/lib/daylight.ts`, yang jam terbit dan terbenamnya juga dipakai penggaris
+- Batas waktu dan letak matahari dihitung di `src/lib/daylight.ts`, dan jam terbit serta terbenamnya juga dipakai penggaris
 - Gambar dibuat dengan CSS dan SVG di `src/components/sky.tsx`, tanpa file gambar
 - Halaman dibuat statis, jadi waktu dihitung di browser dan langit muncul perlahan setelah halaman siap
 - Saat `prefers-reduced-motion: reduce`, awan dan bintang diam

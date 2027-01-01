@@ -29,7 +29,7 @@ export default async function Home() {
           {profile.availability} Write to me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
         </p>
       </div>
-      <DayRuler />
+      <DayRuler weather />
       {projects.length > 0 && (
         <section className="col">
           <h2>Projects</h2>

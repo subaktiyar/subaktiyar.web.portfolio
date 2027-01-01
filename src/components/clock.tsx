@@ -1,6 +1,7 @@
 "use client";
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { percent } from "./ruler";
+import { useWeather } from "./use-weather";
 
 const formats = new Map<string, Intl.DateTimeFormat>();
 
@@ -23,8 +24,14 @@ export function useLocalTime(timeZone: string) {
   return { text, hour: h + m / 60 };
 }
 
+/** Keterangan cuaca di belakang jam, misalnya ", light rain, 27°C" */
+export function WeatherText() {
+  const weather = useWeather();
+  return weather && `, ${weather.text}, ${weather.temperature}°C`;
+}
+
 /** Jam sekarang, sebagai penanda di atas Ruler. Kosong sampai browser siap. */
-export function Clock({ name, timeZone }: { name: string; timeZone: string }) {
+export function Clock({ name, timeZone, children }: { name: string; timeZone: string; children?: ReactNode }) {
   const time = useLocalTime(timeZone);
   if (!time) return null;
   const at = time.hour / 24;
@@ -33,6 +40,7 @@ export function Clock({ name, timeZone }: { name: string; timeZone: string }) {
       <i className="on" style={{ left: percent(at) }} />
       <span className="flag now" style={{ left: percent(at), "--at": at.toFixed(3) } as CSSProperties}>
         {time.text} in {name}
+        {children}
       </span>
     </>
   );

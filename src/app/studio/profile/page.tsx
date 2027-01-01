@@ -52,7 +52,7 @@ async function Profile() {
           label="City"
           value={p.city}
           options={Object.fromEntries(cities.map((c) => [c, c]))}
-          help="Sets the clock and sky on the site, and the city on the resume."
+          help="Sets the clock, sky and weather on the site, and the city on the resume."
         />
         <Field name="email" label="Email" type="email" value={p.email} />
         <Field name="phone" label="Phone" value={p.phone} help="Shown on the resume. Leave empty to hide it." />

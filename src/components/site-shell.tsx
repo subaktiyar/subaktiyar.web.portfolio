@@ -5,6 +5,7 @@ import { PeekHeader } from "./peek-header";
 import { SiteNav } from "./site-nav";
 import { Sky } from "./sky";
 import { ThemeToggle } from "./theme-toggle";
+import { WeatherCredit } from "./weather-credit";
 import { getHere, getProfile } from "@/lib/queries";
 
 /** Langit, header, dan footer untuk semua halaman publik */
@@ -28,6 +29,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
           {profile.linkedinUrl && <a href={profile.linkedinUrl}>LinkedIn</a>}
           {profile.xUrl && <a href={profile.xUrl}>X</a>}
           <ThemeToggle />
+          <WeatherCredit />
         </footer>
       </div>
     </>

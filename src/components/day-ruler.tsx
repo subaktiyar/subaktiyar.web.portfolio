@@ -1,9 +1,9 @@
 import { getHere } from "@/lib/queries";
-import { Clock } from "./clock";
+import { Clock, WeatherText } from "./clock";
 import { Ruler } from "./ruler";
 
-/** Tinggi matahari sepanjang hari di kota yang dipilih di studio. */
-export async function DayRuler() {
+/** Tinggi matahari sepanjang hari di kota yang dipilih di studio. weather: tulis cuacanya di samping jam. */
+export async function DayRuler({ weather = false }: { weather?: boolean }) {
   const { name, timeZone, sun } = await getHere();
   const height = (p: number) => {
     const t = (p * 24 - sun.rise) / (sun.set - sun.rise);
@@ -15,7 +15,9 @@ export async function DayRuler() {
       height={height}
       labels={[0, 6, 12, 18, 24].map((h) => ({ at: h / 24, text: `${String(h).padStart(2, "0")}:00` }))}
     >
-      <Clock name={name} timeZone={timeZone} />
+      <Clock name={name} timeZone={timeZone}>
+        {weather && <WeatherText />}
+      </Clock>
     </Ruler>
   );
 }

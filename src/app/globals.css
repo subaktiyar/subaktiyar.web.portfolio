@@ -43,9 +43,9 @@ html:has(.slot){scroll-padding-top:84px}
 .ruler .now{transform:translateX(calc(var(--at)*-100%))}
 .ruler .end{transform:translateX(-100%)}
 @keyframes rise{from{transform:scaleY(0)}}
-/* Langit mengikuti waktu di kota pemilik, di sekeliling halaman. --side adalah lebar ruang di kiri dan kanan. */
+/* Langit mengikuti waktu dan cuaca di kota pemilik, di sekeliling halaman. --side adalah lebar ruang di kiri dan kanan. */
 .page{position:relative;width:min(960px,100% - 48px);min-height:calc(100vh - 64px);margin:32px auto;border-radius:18px;background:var(--bg);box-shadow:0 12px 48px #00000014}
-.sky{--side:calc((100vw - 960px)/2);position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--from),var(--to));animation:sky 1.6s ease-out backwards}
+.sky{--side:calc((100vw - 960px)/2);position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--from),var(--gray-from,#0000) var(--gray,0%)),color-mix(in srgb,var(--to),var(--gray-to,#0000) var(--gray,0%)));animation:sky 1.6s ease-out backwards}
 .sky.dawn{--from:#fbdcc4;--to:#f2e6ea;--cloud:#fff9}.sky.day{--from:#cfe3f3;--to:#eef1e8;--cloud:#fffc}.sky.dusk{--from:#f0bfa6;--to:#d9cfe2;--cloud:#fff6}.sky.night{--from:#7385b5;--to:#b9c3de}
 [data-theme=dark] .sky.dawn{--from:#4a2e24;--to:#241f2b;--cloud:#ffffff14}[data-theme=dark] .sky.day{--from:#1e303f;--to:#232a2c;--cloud:#ffffff14}[data-theme=dark] .sky.dusk{--from:#4d2a20;--to:#211d30;--cloud:#ffffff12}[data-theme=dark] .sky.night{--from:#0a1020;--to:#151c31}
 .orb{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;top:calc(82% - 68%*var(--high));transition:top 1s linear}
@@ -56,6 +56,16 @@ html:has(.slot){scroll-padding-top:84px}
 .stars{width:100%;height:100%;fill:#fff}.twinkle{animation:twinkle 5s ease-in-out infinite}
 .cloud{position:absolute;overflow:visible;width:150px;fill:var(--cloud);animation:drift 48s ease-in-out infinite alternate}
 .cloud:nth-child(1){left:calc(var(--side) - 120px);top:24%}.cloud:nth-child(2){left:calc(100% - var(--side) - 24px);top:48%;width:120px;animation-delay:-20s}.cloud:nth-child(3){left:calc(var(--side)/2 - 90px);top:70%;width:96px;animation-delay:-34s}
+.cloud:nth-child(4){left:20px;top:7%;width:170px;animation-delay:-12s}.cloud:nth-child(5){left:calc(100% - var(--side) + 40px);top:10%;width:180px;animation-delay:-26s}.cloud:nth-child(6){left:calc(100% - 130px);top:30%;width:120px;animation-delay:-41s}.cloud:nth-child(7){left:-50px;top:40%;width:130px;animation-delay:-6s}
+/* Cuaca: warna waktu dicampur kelabu. Hujannya garis tegak seperti penggaris. */
+.sky.cloudy{--gray:60%;--gray-from:#cdd3d8;--gray-to:#ecece8;--cloud:#ffffffd9}.sky.rain{--gray:82%;--gray-from:#a9b6c1;--gray-to:#dadfdf;--cloud:#ffffffa6}.sky.storm{--gray:90%;--gray-from:#74808d;--gray-to:#b3bbc2;--cloud:#4f5b68a6}
+.sky.night.cloudy,.sky.night.rain,.sky.night.storm{--gray-from:#56627d;--gray-to:#9aa4b8;--cloud:#ffffff47}.sky.night.storm{--gray-from:#414b60;--gray-to:#7f899c;--cloud:#2e374a8c}
+[data-theme=dark] .sky.cloudy{--gray-from:#1b2228;--gray-to:#22262a;--cloud:#ffffff1c}[data-theme=dark] .sky.rain{--gray-from:#141b22;--gray-to:#1d2328;--cloud:#ffffff17}[data-theme=dark] .sky.storm{--gray-from:#0b0e13;--gray-to:#1a1d24;--cloud:#ffffff12}
+.cloudy .orb{opacity:.55}.cloudy .stars{opacity:.35}
+.drops{position:absolute;inset:-480px 0 0;background:#5f6f7f;opacity:.42;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='480'%3E%3Cpath d='M7 173v34M7 401v40M21 301v15M21 126v20M35 70v16M35 286v31M49 302v17M49 77v34M63 414v32M63 131v15M77 474v18M77 -6v18M77 263v18M91 328v31M91 117v19M105 118v20M105 334v31M119 409v33M119 126v35M133 348v28M133 85v28M147 203v19M147 17v21M161 75v29M161 384v37M175 288v16M175 469v27M175 -11v27M189 120v29M189 369v35M203 104v39M203 382v24M217 205v29M217 472v28M217 -8v28' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");animation:fall 3.6s linear infinite}
+.storm .drops{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='228' height='480'%3E%3Cpath d='M6 40v35M6 230v22M6 357v37M18 390v46M18 13v42M18 221v40M30 47v28M30 219v49M30 335v36M42 81v43M42 295v49M42 388v46M54 215v26M54 418v35M54 89v40M66 358v32M66 19v29M66 179v32M78 72v29M78 186v18M78 337v52M90 222v26M90 392v50M90 93v21M102 288v43M102 411v43M102 67v43M114 35v31M114 225v25M114 377v21M126 94v52M126 217v41M126 418v22M138 468v27M138 -12v27M138 150v40M138 307v48M150 126v47M150 257v37M150 385v24M162 419v48M162 106v28M162 241v31M174 18v27M174 191v19M174 357v37M186 58v34M186 191v28M186 338v32M198 317v39M198 466v30M198 -14v30M198 160v43M210 373v51M210 74v19M210 274v35M222 242v40M222 422v40M222 143v41' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");animation-duration:2.4s}.storm .drops,.night .drops{background:#3f4b5a}[data-theme=dark] .drops{background:#8b95a3!important;opacity:.45}
+.bolt{position:absolute;left:calc(var(--side)/2 - 18px);top:52%;width:36px;fill:#e0a04a;opacity:.9}
+@keyframes fall{to{transform:translateY(480px)}}
 @keyframes sky{from{opacity:0}}
 @keyframes twinkle{50%{opacity:.25}}
 @keyframes drift{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
@@ -66,6 +76,8 @@ html:has(.slot){scroll-padding-top:84px}
  .orb{width:32px;height:32px;margin:-16px;top:calc(46px - 16px*var(--high))}.orb.rising,.orb.setting{left:calc(8% + 84%*var(--across))}
  .sun,.dusk .sun,.dawn .sun{box-shadow:0 0 24px 6px #f7c65f55}
  .cloud:nth-child(n){width:56px;top:18px;left:24%}.cloud:nth-child(2){left:62%;top:30px;width:44px}.cloud:nth-child(3){display:none}
+ .cloud:nth-child(4){left:-14px;top:26px}.cloud:nth-child(5){left:86%;top:6px}.cloud:nth-child(6){left:42%;top:34px;width:48px}.cloud:nth-child(7){left:78%;top:38px;width:40px}
+ .bolt{left:12%;top:20px;width:16px}
  .stars{height:72px}.stars circle:nth-child(3n){display:none}
 }
 main section{margin-top:96px}
@@ -83,6 +95,7 @@ h2{font-weight:600;font-size:24px;line-height:32px;letter-spacing:-.3px;margin-b
 .prose p{white-space:pre-line;margin-bottom:24px;max-width:620px}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:112px;padding-bottom:64px;font-size:16px}
 footer .theme{margin-left:auto}
+.credit{flex-basis:100%;color:var(--muted);font-size:14px}footer .credit a{text-underline-offset:4px}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme{display:grid;place-items:center;width:36px;height:36px;margin:-4px -8px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
 .theme:hover{color:var(--ink);background:var(--hover)}
@@ -94,7 +107,7 @@ footer .theme{margin-left:auto}
  .row{column-gap:16px}main section{margin-top:72px}
 }
 @media(max-width:345px){header{gap:10px}nav{gap:9px}}
-@media(prefers-reduced-motion:reduce){.ruler i,.sky,.cloud,.twinkle,.top[data-peek]{animation:none}a,button,.orb,.ruler i{transition:none}}
+@media(prefers-reduced-motion:reduce){.ruler i,.sky,.cloud,.twinkle,.drops,.top[data-peek]{animation:none}a,button,.orb,.ruler i{transition:none}}
 
 .photo{display:block;width:min(280px,100%);height:auto;border-radius:6px;margin-bottom:40px}
 
