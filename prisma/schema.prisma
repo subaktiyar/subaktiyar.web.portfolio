@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Experience {
+  id           String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  organization String
+  role         String
+  startYear    Int      @map("start_year") @db.SmallInt
+  endYear      Int?     @map("end_year") @db.SmallInt
+  results      String[] @default([])
+  techStack    String[] @default([]) @map("tech_stack")
+  position     Int      @default(0)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@index([position, id], map: "experiences_position_idx")
+  @@map("experiences")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Media {
+  id           String              @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  storageKey   String              @unique @map("storage_key")
+  originalName String              @map("original_name")
+  mimeType     String              @map("mime_type")
+  sizeBytes    Int                 @map("size_bytes")
+  width        Int?
+  height       Int?
+  alt          String              @default("")
+  status       String              @default("pending")
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  posts        Post[]
+  profile      Profile[]
+  screenshots  ProjectScreenshot[]
+
+  @@map("media")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Post {
+  id           String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug         String    @unique
+  title        String
+  summary      String
+  body         String
+  tag          String
+  coverMediaId String?   @map("cover_media_id") @db.Uuid
+  publishedOn  DateTime? @map("published_on") @db.Date
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  cover        Media?    @relation(fields: [coverMediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@index([coverMediaId])
+  @@index([publishedOn(sort: Desc), id(sort: Desc)], map: "posts_published_on_idx")
+  @@map("posts")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Profile {
+  id                 Int      @id @default(1) @db.SmallInt
+  displayName        String   @map("display_name")
+  fullName           String   @map("full_name")
+  headline           String
+  intro              String
+  about              String
+  availability       String   @default("")
+  city               String
+  timezone           String   @default("Asia/Jakarta")
+  email              String
+  phone              String?
+  website            String?
+  cvSummary          String   @default("") @map("cv_summary")
+  githubUrl          String?  @map("github_url")
+  linkedinUrl        String?  @map("linkedin_url")
+  xUrl               String?  @map("x_url")
+  educationSchool    String?  @map("education_school")
+  educationDegree    String?  @map("education_degree")
+  educationStartYear Int?     @map("education_start_year") @db.SmallInt
+  educationEndYear   Int?     @map("education_end_year") @db.SmallInt
+  photoMediaId       String?  @map("photo_media_id") @db.Uuid
+  updatedAt          DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  photo              Media?   @relation(fields: [photoMediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@map("profile")
+}
+
+model ProjectScreenshot {
+  id        String  @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  projectId String  @map("project_id") @db.Uuid
+  mediaId   String  @map("media_id") @db.Uuid
+  caption   String  @default("")
+  position  Int     @default(0)
+  media     Media   @relation(fields: [mediaId], references: [id], onUpdate: NoAction)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([projectId, mediaId])
+  @@index([mediaId])
+  @@index([projectId, position, id], map: "project_screenshots_order_idx")
+  @@map("project_screenshots")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Project {
+  id          String              @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug        String              @unique
+  title       String
+  summary     String
+  details     String              @default("")
+  techStack   String[]            @default([]) @map("tech_stack")
+  category    String
+  status      String
+  startYear   Int                 @map("start_year") @db.SmallInt
+  endYear     Int?                @map("end_year") @db.SmallInt
+  liveUrl     String?             @map("live_url")
+  repoUrl     String?             @map("repo_url")
+  showInCv    Boolean             @default(false) @map("show_in_cv")
+  position    Int                 @default(0)
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime            @default(now()) @map("updated_at") @db.Timestamptz(6)
+  screenshots ProjectScreenshot[]
+
+  @@index([position, id], map: "projects_position_idx")
+  @@map("projects")
+}
+
+model SkillGroup {
+  id       String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name     String   @unique
+  items    String[] @default([])
+  position Int      @default(0)
+
+  @@map("skill_groups")
+}
