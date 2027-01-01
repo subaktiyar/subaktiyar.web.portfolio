@@ -24,7 +24,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const project = await getProject((await params).slug);
-  if (!project) return {};
+  if (!project) return { title: "Page not found" };
   const { title, summary: description, screenshots } = project;
   const images = screenshots.slice(0, 1).map(({ media, caption }) => ({ url: mediaUrl(media.storageKey), alt: caption }));
   // Tanpa screenshot, pakai opengraph-image.png milik situs

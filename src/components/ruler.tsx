@@ -22,6 +22,11 @@ export function Ruler({ label, height, marks = [], steps = [], labels, flag, chi
   const indexes = (list: number[]) => new Set(list.map((m) => Math.round(m * (TICKS - 1))));
   const on = indexes(marks);
   const step = indexes(steps);
+  /** Keterangan panjang turun ke baris berikutnya sebelum menyentuh label di kanannya */
+  const room = (at: number) => {
+    const next = Math.min(...labels.map((l) => l.at).filter((other) => other > at));
+    return Number.isFinite(next) ? `calc(${percent(next - at)} - 12px)` : undefined;
+  };
   return (
     <div className="ruler" role="img" aria-label={label}>
       {Array.from({ length: TICKS }, (_, i) => {
@@ -39,7 +44,7 @@ export function Ruler({ label, height, marks = [], steps = [], labels, flag, chi
         );
       })}
       {labels.map((l) => (
-        <span key={l.text} className={`below${edge(l.at)}${l.wideOnly ? " wide" : ""}`} style={{ left: percent(l.at) }}>
+        <span key={l.text} className={`below${edge(l.at)}${l.wideOnly ? " wide" : ""}`} style={{ left: percent(l.at), maxWidth: l.detail && room(l.at) }}>
           {l.text}
           {l.detail && (
             <span className="wide" style={{ position: "static" }}>
