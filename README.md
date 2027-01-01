@@ -5,7 +5,13 @@ Next.js 16, PostgreSQL 18, Prisma. Rancangan lengkap ada di [docs](docs/README.m
 ## Menjalankan
 
 1. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`.
-2. Siapkan database:
+2. Pasang Node dengan [mise](https://mise.jdx.dev). Versinya dikunci di `mise.toml`. Tanpa mise, pakai Node versi yang sama.
+
+```bash
+mise trust && mise install
+```
+
+3. Siapkan database:
 
 ```bash
 npm install
@@ -15,8 +21,8 @@ psql "$DATABASE_URL" -f db/auth.sql
 npm run db:seed
 ```
 
-3. Jalankan `npm run dev`, lalu buka http://localhost:3000.
-4. Untuk gambar, jalankan `npm run storage` sekali (perlu Docker). Pengaturan R2 ada di [docs/03-file-storage.md](docs/03-file-storage.md).
+4. Jalankan `npm run dev`, lalu buka http://localhost:3000.
+5. Untuk gambar, jalankan `npm run storage` sekali (perlu Docker). Pengaturan R2 ada di [docs/03-file-storage.md](docs/03-file-storage.md).
 
 `npm run build` membaca database, jadi database harus menyala saat build.
 
