@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-:root{--bg:#edf0ef;--ink:#15201d;--muted:#55625e;--tick:#a3b0ac;--accent:#c8321a;color-scheme:light}
-[data-theme=dark]{--bg:#12292a;--ink:#e6eeec;--muted:#9fb5b1;--tick:#48696a;--accent:#ff7f5c;color-scheme:dark}
+/* bg: latar, surface: panel dan isian, line: pembatas, tick: garis ruler dan tepi isian */
+:root{--bg:#fafafa;--surface:#fff;--hover:#eeeff1;--line:#e3e4e8;--ink:#232529;--muted:#5d6168;--tick:#b9bcc3;--accent:#b34a2b;color-scheme:light}
+[data-theme=dark]{--bg:#18191b;--surface:#1f2123;--hover:#2b2d31;--line:#2e3034;--ink:#dcdde0;--muted:#a0a3aa;--tick:#4d5057;--accent:#e59a78;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 17px/28px var(--font-sans),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .col{width:min(680px,100% - 40px);margin-inline:auto}
@@ -38,8 +39,12 @@ h2{font-weight:600;font-size:24px;line-height:32px;letter-spacing:-.3px;margin-b
 .job li{color:var(--muted);margin-bottom:10px}
 .prose p{white-space:pre-line;margin-bottom:24px;max-width:620px}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:112px;padding-bottom:64px;font-size:16px}
-footer button{margin-left:auto;font:inherit;color:var(--muted);background:none;border:0;cursor:pointer}
-footer button:hover{color:var(--ink)}
+footer .theme{margin-left:auto}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme{display:grid;place-items:center;width:36px;height:36px;margin:-4px -8px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.theme:hover{color:var(--ink);background:var(--hover)}
+.theme .to-light,[data-theme=dark] .theme .to-dark{display:none}
+[data-theme=dark] .theme .to-light{display:block}
 @media(max-width:700px){
  nav{gap:16px}h1{font-size:36px;line-height:42px;letter-spacing:-.8px;margin-top:72px}
  .ruler{margin:88px 20px 0;height:96px}.ruler .below{top:108px}.ruler .wide{display:none}.ruler i:not(.on,.step,:nth-of-type(3n+1)){display:none}.ruler .flag.late{transform:translateX(-100%)}
@@ -56,7 +61,6 @@ footer button:hover{color:var(--ink)}
 .shots figcaption{color:var(--muted);font-size:15px;line-height:24px;margin-top:12px}
 
 /* Login dan studio */
-:root{--surface:#f9fbfa}[data-theme=dark]{--surface:#193536}
 .btn{display:inline-block;font:500 16px/24px var(--font-sans),system-ui,sans-serif;padding:10px 18px;border-radius:6px;border:1px solid var(--tick);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;text-align:center;white-space:nowrap}
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -79,7 +83,7 @@ aside .site{margin-top:auto}
 .desk{padding:36px 56px 72px;max-width:1120px}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:40px}
 .bar h1{font-size:32px;line-height:40px;letter-spacing:-.6px;margin:0 auto 0 0}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 40px;gap:24px;padding:16px 0;border-bottom:1px solid var(--tick);align-items:baseline}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 40px;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .item h2{font-size:17px;line-height:28px;letter-spacing:0;margin:0}.item h2 a{text-decoration:none}.item h2 a:hover{text-decoration:underline}
 .item span,.item p{color:var(--muted);font-size:15px;line-height:24px}
 .form{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}

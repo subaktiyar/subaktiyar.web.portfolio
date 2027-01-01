@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { Icon } from "./icon";
 
 function subscribe(update: () => void) {
   const observer = new MutationObserver(update);
@@ -18,9 +19,12 @@ export function ThemeToggle() {
       // penyimpanan diblokir: tema tetap berganti untuk halaman ini
     }
   }
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  // Kedua ikon dirender dan dipilih lewat CSS, supaya ikon tidak berkedip saat halaman dibuka
   return (
-    <button type="button" onClick={toggle}>
-      {dark ? "Light theme" : "Dark theme"}
+    <button type="button" className="theme" onClick={toggle} aria-label={label} title={label}>
+      <Icon name="moon" className="to-dark" />
+      <Icon name="sun" className="to-light" />
     </button>
   );
 }
