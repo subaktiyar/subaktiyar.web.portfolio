@@ -35,10 +35,10 @@ File gambar tidak melewati server Next.js. Server hanya memberi izin upload dan 
 | Layar | Rute | Tabel |
 | :-- | :-- | :-- |
 | Home | `/` | `profile`, `projects`, `posts` |
-| About | `/about` | `profile`, `skill_groups` |
+| About | `/about` | `profile`, `skill_groups`, `educations`, `certifications` |
 | Blog | `/blog` | `posts` |
 | Work | `/work` | `experiences`, `projects` |
-| Resume | `/resume`, `/resume.pdf` | `profile`, `experiences`, `projects`, `skill_groups` |
+| Resume | `/resume`, `/resume.pdf` | `profile`, `experiences`, `projects`, `skill_groups`, `educations`, `certifications` |
 | Login | `/login` | skema `auth` |
 | Posts | `/studio` | `posts` |
 | Edit post | `/studio/posts/new`, `/studio/posts/[id]` | `posts`, `media` |
@@ -46,6 +46,8 @@ File gambar tidak melewati server Next.js. Server hanya memberi izin upload dan 
 | Edit project | `/studio/projects/new`, `/studio/projects/[id]` | `projects`, `project_screenshots`, `media` |
 | Experience | `/studio/experience` | `experiences` |
 | Edit role | `/studio/experience/new`, `/studio/experience/[id]` | `experiences` |
+| Education | `/studio/education`, `/studio/education/[id]` | `educations` |
+| Certifications | `/studio/certifications`, `/studio/certifications/[id]` | `certifications` |
 | Profile | `/studio/profile` | `profile`, `skill_groups`, `media` |
 
 ## Yang belum ada di desain
@@ -56,7 +58,7 @@ Ini ditemukan saat mencocokkan layar dengan data. DDL sudah menampung semuanya, 
 2. **Halaman detail proyek.** Details dan Screenshots bisa diisi, tetapi belum tampil di mana pun. Rute yang disiapkan: `/work/[slug]`, dan editor perlu field Slug.
 3. **Period menjadi dua field.** Grafik di Work perlu angka tahun, jadi `2024 – now` disimpan sebagai tahun mulai dan tahun selesai (kosong berarti sekarang).
 4. **Skills per kelompok.** About menampilkan Web, Data, dan Infrastructure, sedangkan form Profile hanya punya satu daftar. Form memakai satu baris per kelompok: `Web: TypeScript, Astro, React`.
-5. **Field Profile yang kurang:** Intro (paragraf pembuka Home), X, zona waktu, dan rincian pendidikan.
+5. **Field Profile yang kurang:** Intro (paragraf pembuka Home), X, dan zona waktu.
 6. **Status draft.** Tidak perlu kontrol baru: tanggal Published yang kosong berarti draft.
 7. **Keadaan kosong, gagal simpan, dan gagal upload** belum digambar.
 

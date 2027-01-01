@@ -7,7 +7,7 @@ portfolio-nextjs/
 ├── compose.yaml                   # RustFS, storage S3 lokal
 ├── prisma/
 │   ├── schema.prisma              # hasil `prisma db pull`, lalu nama field dirapikan
-│   └── migrations/0001_init/migration.sql
+│   └── migrations/                # 0001_init, 0002_education_certifications
 ├── db/auth.sql                    # skema login, dipisah dari Prisma
 ├── scripts/
 │   ├── clean-media.ts             # hapus file yang tidak dipakai, dijalankan cron
@@ -36,6 +36,8 @@ portfolio-nextjs/
     │   │   ├── projects/[id]/page.tsx
     │   │   ├── experience/page.tsx
     │   │   ├── experience/[id]/page.tsx
+    │   │   ├── education/         # daftar dan [id], seperti experience
+    │   │   ├── certifications/    # daftar dan [id], seperti experience
     │   │   └── profile/page.tsx
     │   ├── api/auth/[...all]/route.ts
     │   ├── resume.pdf/route.ts    # unduhan CV format ATS
@@ -57,7 +59,7 @@ portfolio-nextjs/
     │       └── form-context.ts    # error dan status unggah untuk isi form
     ├── actions/                   # Server Actions, semua tulis data lewat sini
     │   ├── auth.ts                # Google, passcode lokal, sign out
-    │   ├── content.ts             # posts, projects, experience, profile
+    │   ├── content.ts             # semua konten studio
     │   └── media.ts               # daftar dan periksa unggahan gambar
     └── lib/
         ├── db.ts                  # PrismaClient tunggal
@@ -112,7 +114,7 @@ export async function getPublishedPosts() {
 }
 ```
 
-Tag yang dipakai: `posts`, `projects`, `experiences`, `profile`.
+Tag yang dipakai: `posts`, `projects`, `experiences`, `educations`, `certifications`, `profile`.
 
 Hal yang perlu diingat:
 
@@ -162,6 +164,8 @@ Slug ganda ditolak database. Tangkap error unik itu dan tampilkan di field Slug.
 | `savePost`, `deletePost` | `posts` | `posts` |
 | `saveProject`, `deleteProject` | `projects`, `project_screenshots` (satu transaksi) | `projects` |
 | `saveExperience`, `deleteExperience` | `experiences` | `experiences` |
+| `saveEducation`, `deleteEducation` | `educations` | `educations` |
+| `saveCertification`, `deleteCertification` | `certifications` | `certifications` |
 | `saveProfile` | `profile`, `skill_groups` (satu transaksi) | `profile` |
 | `createUpload`, `completeUpload` | `media` | tidak ada |
 
@@ -187,10 +191,11 @@ Aturan tampilan PDF dan cetak supaya mudah dibaca mesin ATS:
 | :-- | :-- |
 | Kertas | A4, satu kolom, hitam putih |
 | Teks | Teks asli yang bisa diseleksi, bukan gambar |
-| Urutan | Nama dan kontak, Summary, Experience, Projects, Skills, Education |
+| Urutan | Nama dan kontak, Summary, Experience, Projects, Skills, Education, Certifications |
 | Tidak dipakai | Tabel, ikon, foto, grafik, teks di header atau footer halaman |
 | Kontak | Ditulis lengkap sebagai teks. Telepon dilewati bila kosong, karena PDF ini publik |
 | Proyek | Hanya yang `show_in_cv` |
+| Sertifikat | Hanya yang `show_in_cv` dan belum kedaluwarsa |
 
 ## Login
 
