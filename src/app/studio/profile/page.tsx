@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import { ImageUpload } from "@/components/studio/image-upload";
 import { Loading } from "@/components/studio/loading";
 import { db } from "@/lib/db";
+import { cities } from "@/lib/places";
 import { requireOwner } from "@/lib/session";
 import { storageReady } from "@/lib/storage";
 import { studioImage } from "@/lib/studio-image";
@@ -46,7 +47,13 @@ async function Profile() {
         <Field name="displayName" label="Display name" value={p.displayName} />
         <Field name="fullName" label="Full name" value={p.fullName} />
         <Field name="availability" label="Availability" value={p.availability} />
-        <Field name="city" label="City" value={p.city} />
+        <Field
+          name="city"
+          label="City"
+          value={p.city}
+          options={Object.fromEntries(cities.map((c) => [c, c]))}
+          help="Sets the clock and sky on the site, and the city on the resume."
+        />
         <Field name="email" label="Email" type="email" value={p.email} />
         <Field name="phone" label="Phone" value={p.phone} help="Shown on the resume. Leave empty to hide it." />
         <ImageUpload

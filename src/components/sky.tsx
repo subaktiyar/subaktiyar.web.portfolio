@@ -1,7 +1,7 @@
 "use client";
 import type { CSSProperties } from "react";
-import { orbitAt, phaseAt } from "@/lib/daylight";
-import { useJakartaTime } from "./jakarta-clock";
+import { orbitAt, phaseAt, type Sun } from "@/lib/daylight";
+import { useLocalTime } from "./clock";
 
 /** Acak tetapi tetap, supaya bintang tidak berpindah setiap kali halaman dibuka */
 function scatter(n: number) {
@@ -21,12 +21,12 @@ const Cloud = () => (
   </svg>
 );
 
-/** Langit di sekeliling halaman, mengikuti waktu Jakarta. Kosong sampai browser siap. */
-export function Sky() {
-  const time = useJakartaTime();
+/** Langit di sekeliling halaman, mengikuti waktu di kota pemilik. Kosong sampai browser siap. */
+export function Sky({ timeZone, sun }: { timeZone: string; sun: Sun }) {
+  const time = useLocalTime(timeZone);
   if (!time) return null;
-  const phase = phaseAt(time.hour);
-  const orbit = orbitAt(time.hour);
+  const phase = phaseAt(time.hour, sun);
+  const orbit = orbitAt(time.hour, sun);
   const style = { "--across": orbit.across.toFixed(3), "--high": orbit.high.toFixed(3) } as CSSProperties;
   // key membuat langit baru muncul perlahan saat waktunya berganti
   return (

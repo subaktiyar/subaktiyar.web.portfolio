@@ -5,14 +5,14 @@ import { PeekHeader } from "./peek-header";
 import { SiteNav } from "./site-nav";
 import { Sky } from "./sky";
 import { ThemeToggle } from "./theme-toggle";
-import { getProfile } from "@/lib/queries";
+import { getHere, getProfile } from "@/lib/queries";
 
 /** Langit, header, dan footer untuk semua halaman publik */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
-  const profile = await getProfile();
+  const [profile, here] = await Promise.all([getProfile(), getHere()]);
   return (
     <>
-      <Sky />
+      <Sky {...here} />
       <div className="page">
         <PeekHeader>
           <Link className="name" href="/">

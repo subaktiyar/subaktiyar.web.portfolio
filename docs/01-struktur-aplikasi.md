@@ -50,7 +50,7 @@ portfolio-nextjs/
     │   ├── site-shell.tsx         # langit, header, dan footer halaman publik
     │   ├── peek-header.tsx        # client: header muncul lagi saat scroll ke atas
     │   ├── ruler.tsx              # deretan garis, menerima data lewat props
-    │   ├── jakarta-clock.tsx      # client: jam pada ruler Home dan Login
+    │   ├── clock.tsx              # client: jam di kota pemilik, pada ruler Home dan Login
     │   ├── theme-toggle.tsx       # client
     │   ├── day-ruler.tsx         # ruler matahari, dipakai Home dan Login
     │   └── studio/

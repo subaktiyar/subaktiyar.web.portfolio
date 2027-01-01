@@ -40,9 +40,10 @@ html:has(.slot){scroll-padding-top:84px}
 .ruler .below{top:132px}.ruler .flag{top:-28px;color:var(--accent);font-weight:500}
 .ruler .below .wide{white-space:normal}
 .ruler .note{max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ruler .now{transform:translateX(calc(var(--at)*-100%))}
 .ruler .end{transform:translateX(-100%)}
 @keyframes rise{from{transform:scaleY(0)}}
-/* Langit mengikuti waktu Jakarta, di sekeliling halaman. --side adalah lebar ruang di kiri dan kanan. */
+/* Langit mengikuti waktu di kota pemilik, di sekeliling halaman. --side adalah lebar ruang di kiri dan kanan. */
 .page{position:relative;width:min(960px,100% - 48px);min-height:calc(100vh - 64px);margin:32px auto;border-radius:18px;background:var(--bg);box-shadow:0 12px 48px #00000014}
 .sky{--side:calc((100vw - 960px)/2);position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--from),var(--to));animation:sky 1.6s ease-out backwards}
 .sky.dawn{--from:#fbdcc4;--to:#f2e6ea;--cloud:#fff9}.sky.day{--from:#cfe3f3;--to:#eef1e8;--cloud:#fffc}.sky.dusk{--from:#f0bfa6;--to:#d9cfe2;--cloud:#fff6}.sky.night{--from:#7385b5;--to:#b9c3de}
