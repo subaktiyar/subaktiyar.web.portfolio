@@ -7,6 +7,8 @@ const tabs: [href: string, name: string, icon: IconName][] = [
   ["/studio", "Posts", "posts"],
   ["/studio/projects", "Projects", "projects"],
   ["/studio/experience", "Experience", "experience"],
+  ["/studio/education", "Education", "education"],
+  ["/studio/certifications", "Certifications", "certifications"],
   ["/studio/profile", "Profile", "profile"],
 ];
 

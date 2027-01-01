@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import {
+  certificationSchema,
+  educationSchema,
   experienceSchema,
   parseForm,
   postSchema,
@@ -126,6 +128,50 @@ export async function deleteExperience(id: string) {
   await db.experience.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("experiences");
   redirect("/studio/experience");
+}
+
+export async function saveEducation(id: string | null, _: FormState, form: FormData): Promise<FormState> {
+  await requireOwner();
+  const where = recordId.parse(id);
+  const { data, errors } = parseForm(educationSchema, form);
+  if (errors) return { errors };
+  const result = await write(
+    (tx) => (where ? tx.education.update({ where: { id: where }, data }) : tx.education.create({ data })),
+    "form",
+  );
+  if (result.errors) return result;
+  updateTag("educations");
+  if (!where) redirect("/studio/education");
+  return result;
+}
+
+export async function deleteEducation(id: string) {
+  await requireOwner();
+  await db.education.deleteMany({ where: { id: z.uuid().parse(id) } });
+  updateTag("educations");
+  redirect("/studio/education");
+}
+
+export async function saveCertification(id: string | null, _: FormState, form: FormData): Promise<FormState> {
+  await requireOwner();
+  const where = recordId.parse(id);
+  const { data, errors } = parseForm(certificationSchema, form);
+  if (errors) return { errors };
+  const result = await write(
+    (tx) => (where ? tx.certification.update({ where: { id: where }, data }) : tx.certification.create({ data })),
+    "form",
+  );
+  if (result.errors) return result;
+  updateTag("certifications");
+  if (!where) redirect("/studio/certifications");
+  return result;
+}
+
+export async function deleteCertification(id: string) {
+  await requireOwner();
+  await db.certification.deleteMany({ where: { id: z.uuid().parse(id) } });
+  updateTag("certifications");
+  redirect("/studio/certifications");
 }
 
 export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {

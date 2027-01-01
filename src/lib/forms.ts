@@ -45,6 +45,16 @@ function parsePeriod(value: string, ctx: z.RefinementCtx) {
 }
 const period = text.transform(parsePeriod);
 
+/** "2025-03" menjadi tanggal 1 bulan itu */
+function parseMonth(value: string, ctx: z.RefinementCtx) {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(value);
+  if (!match || Number(match[1]) < 1990 || Number(match[1]) > 2100) {
+    ctx.addIssue({ code: "custom", message: "Write it like 2025-03" });
+    return z.NEVER;
+  }
+  return new Date(`${value}-01`);
+}
+
 export const slugify = (s: string) =>
   s
     .normalize("NFKD")
@@ -111,6 +121,26 @@ export const experienceSchema = z
     position: order,
   })
   .transform(({ period, ...rest }) => ({ ...rest, startYear: period.start, endYear: period.end }));
+
+export const educationSchema = z
+  .object({ school: required("Add a school"), degree: text, period, position: order })
+  .transform(({ period, ...rest }) => ({ ...rest, startYear: period.start, endYear: period.end }));
+
+export const certificationSchema = z
+  .object({
+    name: required("Add a name"),
+    issuer: required("Add who issued it"),
+    issuedOn: required("Add the month it was issued").transform(parseMonth),
+    expiresOn: text.transform((s, ctx) => (s ? parseMonth(s, ctx) : null)),
+    credentialId: optional,
+    verifyUrl: url,
+    showInCv: z.enum(["yes", "no"], "Choose yes or no").transform((v) => v === "yes"),
+    position: order,
+  })
+  .refine((c) => !c.expiresOn || c.expiresOn >= c.issuedOn, {
+    path: ["expiresOn"],
+    message: "Use a month after it was issued",
+  });
 
 const skills = lineList.transform((lines, ctx) => {
   const groups = lines.map((line, i) => {

@@ -81,7 +81,7 @@ type FieldProps = {
   value?: string | number | null;
   help?: string;
   rows?: number;
-  type?: "text" | "date" | "email" | "url" | "number";
+  type?: "text" | "date" | "month" | "email" | "url" | "number";
   options?: Record<string, string>;
 };
 
