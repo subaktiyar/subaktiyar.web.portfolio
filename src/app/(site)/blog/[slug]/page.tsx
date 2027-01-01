@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,7 +18,10 @@ export async function generateStaticParams() {
   return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "__none__" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/blog/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const post = await getPublishedPost((await params).slug);
   if (!post) return {};
   const { title, summary: description, cover } = post;
@@ -30,7 +33,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       title,
       description,
       publishedTime: post.publishedOn?.toISOString(),
-      images: cover ? [{ url: mediaUrl(cover.storageKey), alt: cover.alt }] : undefined,
+      // Tanpa cover, pakai opengraph-image.png milik situs
+      images: cover ? [{ url: mediaUrl(cover.storageKey), alt: cover.alt }] : (await parent).openGraph?.images,
     },
   };
 }

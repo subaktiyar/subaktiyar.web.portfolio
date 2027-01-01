@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,12 +19,17 @@ export async function generateStaticParams() {
   return projects.length ? projects.map(({ slug }) => ({ slug })) : [{ slug: "__none__" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/work/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const project = await getProject((await params).slug);
   if (!project) return {};
   const { title, summary: description, screenshots } = project;
   const images = screenshots.slice(0, 1).map(({ media, caption }) => ({ url: mediaUrl(media.storageKey), alt: caption }));
-  return { title, description, openGraph: { title, description, images } };
+  // Tanpa screenshot, pakai opengraph-image.png milik situs
+  const shared = images.length ? images : (await parent).openGraph?.images;
+  return { title, description, openGraph: { title, description, images: shared } };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
