@@ -67,6 +67,13 @@ footer .theme{margin-left:auto}
 
 .photo{display:block;width:min(280px,100%);height:auto;border-radius:6px;margin-bottom:40px}
 
+/* Halaman 404: angka dari garis penggaris */
+.lost .number span{color:transparent;background:repeating-linear-gradient(90deg,var(--tick) 0 2px,transparent 2px 7px);background-clip:text}
+.lost .number{display:flex;margin:88px 0 0 -12px;font-weight:700;font-size:300px;line-height:270px;letter-spacing:-8px;user-select:none}
+.lost .number span:nth-child(2){background-image:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 7px)}
+.lost h1{margin-top:40px;font-size:36px;line-height:42px;letter-spacing:-.8px}.lost .lead{margin-top:16px}
+@media(max-width:700px){.lost .number{margin:72px 0 0 -6px;font-size:min(170px,46vw);line-height:.94;letter-spacing:-5px}}
+
 /* Detail post dan proyek */
 .cover,.shots img{display:block;width:auto;height:auto;max-width:100%;max-height:720px;border-radius:6px}
 .cover{margin-bottom:56px}

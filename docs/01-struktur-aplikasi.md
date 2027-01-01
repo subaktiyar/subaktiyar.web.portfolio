@@ -26,10 +26,12 @@ portfolio-nextjs/
     │   │   ├── work/page.tsx
     │   │   ├── resume/page.tsx    # dibuka dari kata "resume" di Work
     │   │   ├── work/[slug]/page.tsx
-    │   │   └── not-found.tsx      # 404 untuk halaman publik
+    │   │   └── not-found.tsx      # 404 untuk post dan proyek yang tidak ada
+    │   ├── not-found.tsx          # 404 untuk alamat yang tidak cocok dengan rute mana pun
     │   ├── login/page.tsx
     │   ├── studio/
     │   │   ├── layout.tsx         # sidebar
+    │   │   ├── not-found.tsx      # 404 untuk entri yang sudah dihapus
     │   │   ├── page.tsx           # daftar Posts
     │   │   ├── posts/[id]/page.tsx        # id "new" untuk post baru
     │   │   ├── projects/page.tsx
@@ -45,6 +47,7 @@ portfolio-nextjs/
     │   └── robots.ts              # tutup /studio dan /login
     ├── components/
     │   ├── resume-actions.tsx     # client: Print dan Copy as Markdown
+    │   ├── site-shell.tsx         # header dan footer halaman publik
     │   ├── peek-header.tsx        # client: header muncul lagi saat scroll ke atas
     │   ├── ruler.tsx              # deretan garis, menerima data lewat props
     │   ├── jakarta-clock.tsx      # client: jam pada ruler Home dan Login
