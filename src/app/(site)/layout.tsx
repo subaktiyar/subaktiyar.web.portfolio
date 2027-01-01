@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { SiteNav } from "@/components/site-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { getProfile } from "@/lib/queries";
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const profile = await getProfile();
+  return (
+    <>
+      <header className="col">
+        <Link className="name" href="/">
+          {profile.displayName}
+        </Link>
+        <SiteNav />
+      </header>
+      {children}
+      <footer className="col">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        {profile.githubUrl && <a href={profile.githubUrl}>GitHub</a>}
+        {profile.linkedinUrl && <a href={profile.linkedinUrl}>LinkedIn</a>}
+        {profile.xUrl && <a href={profile.xUrl}>X</a>}
+        <ThemeToggle />
+      </footer>
+    </>
+  );
+}
