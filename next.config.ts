@@ -11,14 +11,6 @@ const nextConfig: NextConfig = {
     // Next.js menolak gambar dari alamat lokal, kecuali untuk storage pengembangan
     dangerouslyAllowLocalIP: media?.hostname === "localhost",
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
