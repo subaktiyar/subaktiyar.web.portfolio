@@ -1,38 +1,37 @@
-# subaktiyar.web.portfolio
+# Portfolio
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Next.js 16, PostgreSQL 18, Prisma. Rancangan lengkap ada di [docs](docs/README.md).
 
-## Getting Started
+## Menjalankan
 
-First, run the development server:
+1. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`.
+2. Pasang Node dengan [mise](https://mise.jdx.dev). Versinya dikunci di `mise.toml`. Tanpa mise, pakai Node versi yang sama.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+mise trust && mise install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Siapkan database:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run db:deploy
+set -a; . ./.env; set +a
+psql "$DATABASE_URL" -f db/auth.sql
+npm run db:seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Jalankan `npm run dev`, lalu buka http://localhost:3000.
+5. Untuk gambar, jalankan `npm run storage` sekali (perlu Docker). Pengaturan R2 ada di [docs/03-file-storage.md](docs/03-file-storage.md).
 
-## Learn More
+`npm run build` membaca database, jadi database harus menyala saat build.
 
-To learn more about Next.js, take a look at the following resources:
+## Masuk ke studio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Buka `/login` saat `npm run dev`, lalu pakai passcode dari `STUDIO_DEV_PASSCODE` di `.env`. Setelah masuk, passkey bisa ditambahkan di Profile. Cara menyiapkan Google ada di [docs/01-struktur-aplikasi.md](docs/01-struktur-aplikasi.md#menyiapkan-google).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Status
 
-## Deploy on Vercel
+Sudah ada: Home, About, Blog, Work, halaman detail post dan proyek, Resume (cetak ATS, PDF, Markdown), login, studio, dan unggah gambar.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sebelum online: isi `BETTER_AUTH_URL` dengan domain situs saat build, karena dipakai untuk sitemap dan pratinjau link. Siapkan juga Google OAuth dan bucket R2.
