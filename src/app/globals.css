@@ -11,7 +11,8 @@ a:hover{text-decoration-color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:40px}
 header a{text-decoration:none;color:var(--muted);font-size:16px}
-header .name{color:var(--ink);font-weight:700}
+header .name{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
+header .name img{flex:none}
 nav{display:flex;gap:24px}
 nav a:hover{color:var(--ink)}
 nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
@@ -46,10 +47,11 @@ footer .theme{margin-left:auto}
 .theme .to-light,[data-theme=dark] .theme .to-dark{display:none}
 [data-theme=dark] .theme .to-light{display:block}
 @media(max-width:700px){
- nav{gap:16px}h1{font-size:36px;line-height:42px;letter-spacing:-.8px;margin-top:72px}
+ nav{gap:16px}header .name{gap:8px}header .name img{width:28px;height:28px}h1{font-size:36px;line-height:42px;letter-spacing:-.8px;margin-top:72px}
  .ruler{margin:88px 20px 0;height:96px}.ruler .below{top:108px}.ruler .wide{display:none}.ruler i:not(.on,.step,:nth-of-type(3n+1)){display:none}.ruler .flag.late{transform:translateX(-100%)}
  .row{column-gap:16px}main section{margin-top:72px}
 }
+@media(max-width:345px){header{gap:10px}nav{gap:9px}}
 @media(prefers-reduced-motion:reduce){.ruler i{animation:none}}
 
 .photo{display:block;width:min(280px,100%);height:auto;border-radius:6px;margin-bottom:40px}

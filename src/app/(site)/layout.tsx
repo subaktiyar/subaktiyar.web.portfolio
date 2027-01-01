@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import avatar from "@/assets/avatar.png";
 import { SiteNav } from "@/components/site-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getProfile } from "@/lib/queries";
@@ -9,6 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <header className="col">
         <Link className="name" href="/">
+          <Image src={avatar} alt="" width={36} height={36} loading="eager" />
           {profile.displayName}
         </Link>
         <SiteNav />
