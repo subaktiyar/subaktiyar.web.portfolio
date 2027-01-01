@@ -1,9 +1,6 @@
+import { SUNRISE, SUNSET } from "@/lib/daylight";
 import { JakartaClock } from "./jakarta-clock";
 import { Ruler } from "./ruler";
-
-// Perkiraan matahari terbit dan terbenam di Jakarta, dalam jam
-const SUNRISE = 5.7;
-const SUNSET = 18.2;
 
 function sunHeight(p: number) {
   const t = (p * 24 - SUNRISE) / (SUNSET - SUNRISE);

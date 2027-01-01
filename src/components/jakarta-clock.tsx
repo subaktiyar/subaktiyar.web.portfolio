@@ -9,17 +9,24 @@ function subscribe(update: () => void) {
   return () => clearInterval(id);
 }
 
+/** Waktu sekarang di Jakarta. Kosong sampai browser siap. */
+export function useJakartaTime() {
+  const text = useSyncExternalStore(subscribe, () => format.format(new Date()), () => null);
+  if (!text) return null;
+  const [h, m] = text.split(":").map(Number);
+  return { text, hour: h + m / 60 };
+}
+
 /** Jam sekarang di Jakarta, sebagai penanda di atas Ruler. Kosong sampai browser siap. */
 export function JakartaClock() {
-  const time = useSyncExternalStore(subscribe, () => format.format(new Date()), () => null);
+  const time = useJakartaTime();
   if (!time) return null;
-  const [h, m] = time.split(":").map(Number);
-  const at = (h + m / 60) / 24;
+  const at = time.hour / 24;
   return (
     <>
       <i className="on" style={{ left: percent(at) }} />
       <span className={`flag${edge(at)}`} style={{ left: percent(at) }}>
-        {time} in Jakarta
+        {time.text} in Jakarta
       </span>
     </>
   );
