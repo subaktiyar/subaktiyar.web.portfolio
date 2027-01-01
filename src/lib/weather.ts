@@ -18,20 +18,29 @@ function describe(code: number): Omit<Weather, "temperature"> {
   return { kind: "clear", text: code === 2 ? "partly cloudy" : "clear" };
 }
 
-/** Cuaca sekarang dari Open-Meteo, gratis tanpa kunci. null bila layanannya tidak menjawab. */
-export async function getWeather(city: string): Promise<Weather | null> {
-  "use cache";
+/** Bertanya ke Open-Meteo, gratis tanpa kunci. null bila layanannya tidak menjawab. */
+export async function readWeather(city: string): Promise<Weather | null> {
   const { lat, lon } = placeOf(city);
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code,temperature_2m`;
     const response = await fetch(url, { signal: AbortSignal.timeout(3000) });
-    if (!response.ok) throw new Error(`Open-Meteo: ${response.status}`);
+    if (!response.ok) return null;
     const { weather_code: code, temperature_2m: temperature } = (await response.json()).current ?? {};
-    if (typeof code !== "number" || typeof temperature !== "number") throw new Error("Open-Meteo: jawaban tidak dikenal");
-    cacheLife({ stale: 5 * MINUTE, revalidate: 30 * MINUTE, expire: 60 * MINUTE });
+    if (typeof code !== "number" || typeof temperature !== "number") return null;
     return { ...describe(code), temperature: Math.round(temperature) };
   } catch {
-    cacheLife({ stale: 5 * MINUTE, revalidate: 5 * MINUTE, expire: 10 * MINUTE }); // coba lagi sebentar lagi
     return null;
   }
+}
+
+/** Cuaca sekarang, disimpan 30 menit. Bila gagal, dicoba lagi setelah 5 menit. */
+export async function getWeather(city: string) {
+  "use cache";
+  const weather = await readWeather(city);
+  cacheLife(
+    weather
+      ? { stale: 5 * MINUTE, revalidate: 30 * MINUTE, expire: 60 * MINUTE }
+      : { stale: 5 * MINUTE, revalidate: 5 * MINUTE, expire: 10 * MINUTE },
+  );
+  return weather;
 }

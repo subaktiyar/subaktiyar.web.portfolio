@@ -26,6 +26,14 @@ npm run db:seed
 
 `npm run build` membaca database, jadi database harus menyala saat build.
 
+## Menguji
+
+```bash
+npm test
+```
+
+Test ada di `test/` dan memakai test bawaan Node. Tidak perlu database atau internet.
+
 ## Masuk ke studio
 
 Buka `/login` saat `npm run dev`, lalu pakai passcode dari `STUDIO_DEV_PASSCODE` di `.env`. Setelah masuk, passkey bisa ditambahkan di Profile. Cara menyiapkan Google ada di [docs/01-struktur-aplikasi.md](docs/01-struktur-aplikasi.md#menyiapkan-google).
