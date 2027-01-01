@@ -23,7 +23,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const post = await getPublishedPost((await params).slug);
-  if (!post) return {};
+  if (!post) return { title: "Page not found" };
   const { title, summary: description, cover } = post;
   return {
     title,

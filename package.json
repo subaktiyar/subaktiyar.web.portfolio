@@ -1,6 +1,6 @@
 {
   "name": "portfolio-nextjs",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -41,5 +41,11 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.18",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "^8.0.3",
+      "effect": "^3.22.6"
+    }
   }
 }
