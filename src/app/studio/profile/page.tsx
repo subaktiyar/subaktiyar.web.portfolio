@@ -4,10 +4,10 @@ import { Suspense } from "react";
 import { saveProfile } from "@/actions/content";
 import { EditForm, Field } from "@/components/studio/edit-form";
 import { PasskeyList } from "@/components/studio/passkeys";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { ImageUpload } from "@/components/studio/image-upload";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { cities } from "@/lib/places";
 import { requireOwner } from "@/lib/session";
 import { storageReady } from "@/lib/storage";
@@ -18,9 +18,9 @@ export const metadata: Metadata = { title: "Profile" };
 async function Profile() {
   await requireOwner();
   const [p, skills, passkeys] = await Promise.all([
-    db.profile.findUniqueOrThrow({ where: { id: 1 }, include: { photo: true } }),
-    db.skillGroup.findMany({ orderBy: { position: "asc" } }),
-    auth.api.listPasskeys({ headers: await headers() }),
+    getDb().profile.findUniqueOrThrow({ where: { id: 1 }, include: { photo: true } }),
+    getDb().skillGroup.findMany({ orderBy: { position: "asc" } }),
+    getAuth().api.listPasskeys({ headers: await headers() }),
   ]);
   return (
     <EditForm title="Profile" viewHref="/about" action={saveProfile}>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Item } from "@/components/studio/item";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { isExpired, monthRange } from "@/lib/format";
 import { requireOwner } from "@/lib/session";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Certifications" };
 
 async function Certifications() {
   await requireOwner();
-  const certifications = await db.certification.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  const certifications = await getDb().certification.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   return (
     <>
       <div className="bar">

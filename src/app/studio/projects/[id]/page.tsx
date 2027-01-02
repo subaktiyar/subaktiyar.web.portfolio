@@ -5,7 +5,7 @@ import { deleteProject, saveProject } from "@/actions/content";
 import { DeleteButton, EditForm, Field } from "@/components/studio/edit-form";
 import { ImageUpload } from "@/components/studio/image-upload";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { period } from "@/lib/format";
 import { CATEGORIES, MAX_SCREENSHOTS, STATUSES } from "@/lib/forms";
 import { parseRecordId } from "@/lib/record-id";
@@ -18,12 +18,12 @@ export const metadata: Metadata = { title: "Edit project" };
 async function EditProject({ params }: PageProps<"/studio/projects/[id]">) {
   await requireOwner();
   const id = parseRecordId((await params).id);
-  const project = id ? await db.project.findUnique({
+  const project = id ? await getDb().project.findUnique({
         where: { id },
         include: { screenshots: { include: { media: true }, orderBy: [{ position: "asc" }, { id: "asc" }] } },
       }) : null;
   if (id && !project) notFound();
-  const position = project?.position ?? (await db.project.count()) + 1;
+  const position = project?.position ?? (await getDb().project.count()) + 1;
   return (
     <EditForm
       key={id}

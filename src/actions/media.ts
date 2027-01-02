@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { imageSize } from "image-size";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { IMAGE_TYPES, MAX_IMAGE_BYTES, type ImageType, type StudioImage } from "@/lib/images";
 import { requireOwner } from "@/lib/session";
 import { keyPrefix, mediaUrl, readObject, signUpload } from "@/lib/storage";
@@ -18,7 +18,7 @@ export async function createUpload(file: z.input<typeof fileInput>) {
   const { name, type, size } = fileInput.parse(file);
   const storageKey = `${keyPrefix}${randomUUID()}.${IMAGE_TYPES[type]}`;
   const uploadUrl = await signUpload(storageKey, type, size);
-  const { id } = await db.media.create({
+  const { id } = await getDb().media.create({
     data: { storageKey, originalName: name, mimeType: type, sizeBytes: size },
   });
   return { id, uploadUrl };
@@ -27,7 +27,7 @@ export async function createUpload(file: z.input<typeof fileInput>) {
 /** Mengembalikan null bila isi file bukan gambar yang didaftarkan */
 export async function completeUpload(id: string): Promise<Omit<StudioImage, "text"> | null> {
   await requireOwner();
-  const media = await db.media.findUniqueOrThrow({ where: { id: z.uuid().parse(id) } });
+  const media = await getDb().media.findUniqueOrThrow({ where: { id: z.uuid().parse(id) } });
   const bytes = await readObject(media.storageKey);
 
   // Tipe dari browser tidak dipercaya. Yang dipakai adalah isi file.
@@ -44,6 +44,6 @@ export async function completeUpload(id: string): Promise<Omit<StudioImage, "tex
   // Foto ponsel sering disimpan miring. Orientasi 5 sampai 8 menukar lebar dan tinggi.
   const turned = (size.orientation ?? 1) >= 5;
   const [width, height] = turned ? [size.height, size.width] : [size.width, size.height];
-  await db.media.update({ where: { id: media.id }, data: { width, height, status: "ready" } });
+  await getDb().media.update({ where: { id: media.id }, data: { width, height, status: "ready" } });
   return { id: media.id, url: mediaUrl(media.storageKey), width, height };
 }

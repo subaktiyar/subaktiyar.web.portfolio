@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "./db";
+import { getDb } from "./db";
 import { sunTimes } from "./daylight";
 import { isExpired, jakartaToday } from "./format";
 import { placeOf } from "./places";
@@ -9,7 +9,7 @@ export async function getProfile() {
   "use cache";
   cacheTag("profile");
   cacheLife("max");
-  return db.profile.findUniqueOrThrow({ where: { id: 1 }, include: { photo: true } });
+  return getDb().profile.findUniqueOrThrow({ where: { id: 1 }, include: { photo: true } });
 }
 
 /** Kota yang dipilih di studio, dengan jam terbit dan terbenam hari ini */
@@ -25,35 +25,35 @@ export async function getSkillGroups() {
   "use cache";
   cacheTag("profile");
   cacheLife("max");
-  return db.skillGroup.findMany({ orderBy: { position: "asc" } });
+  return getDb().skillGroup.findMany({ orderBy: { position: "asc" } });
 }
 
 export async function getProjects() {
   "use cache";
   cacheTag("projects");
   cacheLife("max");
-  return db.project.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  return getDb().project.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
 }
 
 export async function getExperiences() {
   "use cache";
   cacheTag("experiences");
   cacheLife("max");
-  return db.experience.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  return getDb().experience.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
 }
 
 export async function getEducations() {
   "use cache";
   cacheTag("educations");
   cacheLife("max");
-  return db.education.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  return getDb().education.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
 }
 
 export async function getCertifications() {
   "use cache";
   cacheTag("certifications");
   cacheLife("days"); // `expired` berganti tanpa deploy
-  const rows = await db.certification.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  const rows = await getDb().certification.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   return rows.map((c) => ({ ...c, expired: isExpired(c.expiresOn) }));
 }
 
@@ -61,7 +61,7 @@ export async function getProject(slug: string) {
   "use cache";
   cacheTag("projects");
   cacheLife("max");
-  return db.project.findUnique({
+  return getDb().project.findUnique({
     where: { slug },
     include: { screenshots: { include: { media: true }, orderBy: [{ position: "asc" }, { id: "asc" }] } },
   });
@@ -72,7 +72,7 @@ export async function getPublishedPost(slug: string) {
   "use cache";
   cacheTag("posts");
   cacheLife("hours");
-  return db.post.findFirst({
+  return getDb().post.findFirst({
     where: { slug, publishedOn: { lte: jakartaToday() } },
     include: { cover: true },
   });
@@ -84,7 +84,7 @@ export async function getPublishedPosts() {
   "use cache";
   cacheTag("posts");
   cacheLife("hours"); // post bertanggal masa depan muncul tanpa deploy
-  return db.$queryRaw<PublishedPost[]>`
+  return getDb().$queryRaw<PublishedPost[]>`
     SELECT slug, title, summary, published_on AS "publishedOn"
     FROM posts
     WHERE published_on <= (now() AT TIME ZONE 'Asia/Jakarta')::date

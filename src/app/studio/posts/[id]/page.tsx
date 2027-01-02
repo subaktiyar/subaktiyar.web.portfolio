@@ -5,7 +5,7 @@ import { deletePost, savePost } from "@/actions/content";
 import { DeleteButton, EditForm, Field } from "@/components/studio/edit-form";
 import { ImageUpload } from "@/components/studio/image-upload";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { isoDate, jakartaToday } from "@/lib/format";
 import { TAGS } from "@/lib/forms";
 import { parseRecordId } from "@/lib/record-id";
@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Edit post" };
 async function EditPost({ params }: PageProps<"/studio/posts/[id]">) {
   await requireOwner();
   const id = parseRecordId((await params).id);
-  const post = id ? await db.post.findUnique({ where: { id }, include: { cover: true } }) : null;
+  const post = id ? await getDb().post.findUnique({ where: { id }, include: { cover: true } }) : null;
   if (id && !post) notFound();
   return (
     <EditForm

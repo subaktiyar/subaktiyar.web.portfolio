@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { deleteCertification, saveCertification } from "@/actions/content";
 import { DeleteButton, EditForm, Field } from "@/components/studio/edit-form";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { isExpired, isoMonth } from "@/lib/format";
 import { parseRecordId } from "@/lib/record-id";
 import { requireOwner } from "@/lib/session";
@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Edit certification" };
 async function EditCertification({ params }: PageProps<"/studio/certifications/[id]">) {
   await requireOwner();
   const id = parseRecordId((await params).id);
-  const cert = id ? await db.certification.findUnique({ where: { id } }) : null;
+  const cert = id ? await getDb().certification.findUnique({ where: { id } }) : null;
   if (id && !cert) notFound();
-  const position = cert?.position ?? (await db.certification.count()) + 1;
+  const position = cert?.position ?? (await getDb().certification.count()) + 1;
   return (
     <EditForm
       key={id}

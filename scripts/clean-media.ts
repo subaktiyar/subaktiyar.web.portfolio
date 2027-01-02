@@ -1,6 +1,8 @@
 // Menghapus file yang tidak dipakai lebih dari sehari. Jalankan sekali sehari lewat cron.
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { deleteObjects, keyPrefix, storageReady } from "@/lib/storage";
+
+const db = getDb();
 
 async function main() {
   if (!storageReady) throw new Error("File storage belum diatur, tidak ada yang dihapus.");

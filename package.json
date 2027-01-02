@@ -19,6 +19,7 @@
     "@aws-sdk/client-s3": "^3.1200.0",
     "@aws-sdk/s3-request-presigner": "^3.1200.0",
     "@better-auth/passkey": "^1.7.32",
+    "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6.19.3",
     "better-auth": "^1.7.32",
     "image-size": "^2.4.0",
