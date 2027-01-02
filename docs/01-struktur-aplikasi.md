@@ -130,7 +130,7 @@ Hal yang perlu diingat:
 
 ## Halaman detail
 
-`/blog/[slug]` dan `/work/[slug]` dirender statis dari database. `generateStaticParams` menyiapkan yang sudah ada saat build, dan yang dibuat sesudahnya dirender saat pertama dibuka. `ensureStatic = "navigation"` membuat slug yang tidak ada, draft, dan post terjadwal menjawab kode 404. Tanpa itu kodenya 200.
+`/blog/[slug]` dan `/work/[slug]` dirender statis dari database. `generateStaticParams` menyiapkan yang sudah ada saat build, dan yang dibuat sesudahnya dirender saat pertama dibuka. `ensureStatic = "navigation"` membuat slug yang tidak ada, draft, dan post terjadwal menjawab kode 404. Tanpa itu kodenya 200. `instant = false` mematikan peringatan navigasi instan dari Next.js, karena seluruh isi halaman bergantung pada slug.
 
 Isi post adalah teks biasa: baris kosong memisahkan paragraf. Mengganti slug membuat alamat lama menjadi 404, karena pengalihan belum ada.
 
