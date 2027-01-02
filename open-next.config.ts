@@ -7,4 +7,7 @@ export default defineCloudflareConfig({
   incrementalCache: r2IncrementalCache,
   queue: doQueue, // halaman kedaluwarsa dibuat ulang di latar
   tagCache: doShardedTagCache(), // updateTag() dari studio
+  // Halaman publik dikirim dari cache tanpa menjalankan Next.js, supaya hemat CPU.
+  // Tidak bisa dipakai bersama cacheComponents.
+  enableCacheInterception: true,
 });
