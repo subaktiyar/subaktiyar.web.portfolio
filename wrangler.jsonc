@@ -1,6 +1,6 @@
 {
-  // Satu aplikasi, dua Worker: portfolio-development dan portfolio-production.
-  // Selalu pilih environment: --env development atau --env production.
+  // Satu aplikasi, dua Worker: portfolio-dev dan portfolio (situs publik).
+  // Selalu pilih environment: --env dev atau --env production.
   // Langkah lengkap: docs/04-deployment.md
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
@@ -14,9 +14,9 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"] }],
   // Binding tidak diwarisi dari atas, jadi ditulis lengkap di tiap environment
   "env": {
-    "development": {
+    "dev": {
       "vars": { "S3_REGION": "auto", "S3_BUCKET": "portfolio-media", "S3_PREFIX": "development" },
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-development" }],
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-dev" }],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "portfolio-development-cache" }],
       "images": { "binding": "IMAGES" },
       "durable_objects": {
@@ -27,8 +27,9 @@
       },
     },
     "production": {
+      "name": "portfolio", // tanpa ini namanya menjadi portfolio-production
       "vars": { "S3_REGION": "auto", "S3_BUCKET": "portfolio-media", "S3_PREFIX": "images" },
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-production" }],
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio" }],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "portfolio-production-cache" }],
       "images": { "binding": "IMAGES" },
       "durable_objects": {
