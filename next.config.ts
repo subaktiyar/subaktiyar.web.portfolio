@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Domain gambar. Dibaca saat build, jadi build ulang setelah menggantinya.
-const media = process.env.NEXT_PUBLIC_MEDIA_URL ? new URL(`${process.env.NEXT_PUBLIC_MEDIA_URL}/media/**`) : null;
+const media = process.env.NEXT_PUBLIC_MEDIA_URL ? new URL(`${process.env.NEXT_PUBLIC_MEDIA_URL}/**`) : null;
 
 const nextConfig: NextConfig = {
   cacheComponents: true,

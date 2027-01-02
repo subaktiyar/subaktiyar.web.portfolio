@@ -1,13 +1,15 @@
 // Menghapus file yang tidak dipakai lebih dari sehari. Jalankan sekali sehari lewat cron.
 import { db } from "@/lib/db";
-import { deleteObjects, storageReady } from "@/lib/storage";
+import { deleteObjects, keyPrefix, storageReady } from "@/lib/storage";
 
 async function main() {
   if (!storageReady) throw new Error("File storage belum diatur, tidak ada yang dihapus.");
+  // Hanya folder lingkungan ini, karena database percobaan bisa berupa salinan dari produksi.
   // Baris dihapus dulu. Jika langkah kedua gagal, yang tersisa hanya file tak terpakai di bucket.
   const rows = await db.$queryRaw<{ storage_key: string }[]>`
     DELETE FROM media m
     WHERE m.created_at < now() - interval '1 day'
+      AND starts_with(m.storage_key, ${keyPrefix})
       AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.cover_media_id = m.id)
       AND NOT EXISTS (SELECT 1 FROM project_screenshots s WHERE s.media_id = m.id)
       AND NOT EXISTS (SELECT 1 FROM profile f WHERE f.photo_media_id = m.id)
