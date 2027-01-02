@@ -5,8 +5,8 @@ Cloudflare Workers lewat adapter OpenNext. Satu repository, dua Worker yang terp
 | | Development | Production |
 | :-- | :-- | :-- |
 | Branch | `development` | `main` |
-| Worker | `portfolio-development` | `portfolio-production` |
-| Environment di `wrangler.jsonc` | `development` | `production` |
+| Worker | `portfolio-dev` | `portfolio` |
+| Environment di `wrangler.jsonc` | `dev` | `production` |
 | Database | Neon, branch `development` | Neon, branch production |
 | Folder gambar di `portfolio-media` | `development/` | `images/` |
 | Bucket cache halaman | `portfolio-development-cache` | `portfolio-production-cache` |
@@ -31,10 +31,12 @@ npx wrangler r2 bucket create portfolio-production-cache
 | :-- | :-- | :-- |
 | Production branch | `development` | `main` |
 | Preview builds | mati | mati |
-| Build command | `npx --no opennextjs-cloudflare build --env development` | `npx --no opennextjs-cloudflare build --env production` |
-| Deploy command | `npx --no opennextjs-cloudflare deploy --env development` | `npx --no opennextjs-cloudflare deploy --env production` |
+| Build command | `npx --no opennextjs-cloudflare build --env dev` | `npx --no opennextjs-cloudflare build --env production` |
+| Deploy command | `npx --no opennextjs-cloudflare deploy --env dev` | `npx --no opennextjs-cloudflare deploy --env production` |
 
 Jangan hapus `--no`. Nama `opennextjs-cloudflare` di npm dimiliki orang lain. Di branch yang belum memasang OpenNext, `npx` tanpa `--no` bisa mengunduh dan menjalankan paket itu dengan akses ke variabel build.
+
+Isi selalu bagian **Production** di tiap Worker, termasuk di `portfolio-dev`. Di dashboard, kata itu berarti deployment utama Worker tersebut. Bagian Preview tidak dipakai, karena dari sana pembaruan cache menuju Worker utama.
 
 3. Isi variabel. Variabel build dan runtime disimpan di dua tempat berbeda, dan tidak saling terbaca:
 
@@ -42,7 +44,7 @@ Jangan hapus `--no`. Nama `opennextjs-cloudflare` di npm dimiliki orang lain. Di
 | :-- | :-: | :-: | :-- |
 | `DATABASE_URL` | ya | secret | Build membaca database untuk membuat halaman |
 | `BETTER_AUTH_URL` | ya | ya | Alamat Worker, tanpa garis miring di akhir |
-| `NEXT_PUBLIC_MEDIA_URL` | ya | ya | `https://media.subaktiyar.com` |
+| `NEXT_PUBLIC_MEDIA_URL` | ya | ya | Alamat publik bucket, sama di kedua Worker |
 | `BETTER_AUTH_SECRET` | ya | secret | Berbeda di tiap environment |
 | `OWNER_EMAIL` | | ya | |
 | `GOOGLE_CLIENT_ID` | | ya | |
@@ -80,4 +82,6 @@ Aplikasi berjalan di workerd, runtime yang sama dengan Cloudflare. Next.js memba
 
 ## Batas paket gratis
 
-Paket gratis memberi 10 ms CPU per request. Halaman publik diambil dari cache, tetapi studio, login, dan `/resume.pdf` mungkin melewatinya. Bila muncul error 1102, pakai Workers Paid.
+Paket gratis memberi 10 ms CPU per request. Lebih dari itu, Worker bisa menjawab 503 dengan error 1102. Karena itu `enableCacheInterception` dinyalakan: halaman publik dikirim dari cache tanpa menjalankan Next.js. Matikan bila `cacheComponents` dipakai lagi, karena keduanya tidak bisa bersama.
+
+Studio, login, dan `/resume.pdf` tetap dirender saat diminta. Bila sering gagal, pakai Workers Paid.
