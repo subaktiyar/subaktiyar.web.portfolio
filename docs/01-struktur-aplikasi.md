@@ -68,7 +68,7 @@ portfolio-nextjs/
     │   ├── content.ts             # semua konten studio
     │   └── media.ts               # daftar dan periksa unggahan gambar
     └── lib/
-        ├── db.ts                  # PrismaClient tunggal
+        ├── db.ts                  # getDb(): PrismaClient per request
         ├── queries.ts             # baca data publik, di-cache
         ├── auth.ts                # Better Auth dan login passcode lokal
         ├── auth-client.ts         # client: passkey
@@ -83,7 +83,7 @@ portfolio-nextjs/
         └── resume.ts              # data resume menjadi PDF dan Markdown
 ```
 
-Halaman publik membaca lewat `queries`. Halaman studio memanggil `requireOwner()` lalu membaca `db` langsung tanpa cache. Semua penulisan lewat `actions/`. File server di `lib/` memakai `import "server-only"`.
+Halaman publik membaca lewat `queries`. Halaman studio memanggil `requireOwner()` lalu membaca `getDb()` langsung tanpa cache. Semua penulisan lewat `actions/`. File server di `lib/` memakai `import "server-only"`.
 
 ## Server dan client
 
@@ -100,19 +100,19 @@ Semua halaman adalah Server Component. Yang perlu JavaScript di browser hanya ja
 
 ## Membaca data
 
-Config proyek sudah mengaktifkan `cacheComponents`, jadi cache dinyatakan per fungsi.
+Cache dinyatakan per fungsi dengan `"use cache"`. `cacheComponents` sengaja dimatikan, alasannya ada di [04-deployment.md](04-deployment.md#aturan-kode-di-workers).
 
 ```ts
 // src/lib/queries.ts
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "./db";
+import { getDb } from "./db";
 
 export async function getPublishedPosts() {
   "use cache";
   cacheTag("posts");
   cacheLife("hours"); // post bertanggal masa depan muncul tanpa deploy
-  return db.$queryRaw<{ slug: string; title: string; summary: string; publishedOn: Date }[]>`
+  return getDb().$queryRaw<{ slug: string; title: string; summary: string; publishedOn: Date }[]>`
     SELECT slug, title, summary, published_on AS "publishedOn"
     FROM posts
     WHERE published_on <= (now() AT TIME ZONE 'Asia/Jakarta')::date
@@ -125,12 +125,11 @@ Tag yang dipakai: `posts`, `projects`, `experiences`, `educations`, `certificati
 Hal yang perlu diingat:
 
 - Halaman publik di-prerender saat build, jadi **database harus bisa diakses saat `next build`**.
-- `/blog/[slug]` dan `/work/[slug]` membaca `params` di dalam `<Suspense>`. Slug yang tidak ada memanggil `notFound()`.
-- Cache default tersimpan di disk server. Ini cukup untuk satu instance. Lebih dari satu instance memerlukan cache handler bersama.
+- Di Cloudflare, cache tersimpan di R2 dan tag di Durable Objects. Dengan `next start`, cache tersimpan di disk server.
 
 ## Halaman detail
 
-`/blog/[slug]` dan `/work/[slug]` dirender statis dari database. `generateStaticParams` menyiapkan yang sudah ada saat build, dan yang dibuat sesudahnya dirender saat pertama dibuka. `ensureStatic = "navigation"` membuat slug yang tidak ada, draft, dan post terjadwal menjawab kode 404. Tanpa itu kodenya 200. `instant = false` mematikan peringatan navigasi instan dari Next.js, karena seluruh isi halaman bergantung pada slug.
+`/blog/[slug]` dan `/work/[slug]` dirender statis dari database. `generateStaticParams` menyiapkan yang sudah ada saat build, dan yang dibuat sesudahnya dirender saat pertama dibuka. Slug yang tidak ada, draft, dan post terjadwal memanggil `notFound()` dan menjawab kode 404.
 
 Isi post adalah teks biasa: baris kosong memisahkan paragraf. Mengganti slug membuat alamat lama menjadi 404, karena pengalihan belum ada.
 
@@ -143,7 +142,7 @@ Pola yang sama untuk semua action: cek pemilik, validasi, simpan, segarkan cache
 "use server";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { requireOwner } from "@/lib/session";
 import { postSchema } from "@/lib/validation";
 
@@ -155,8 +154,8 @@ export async function savePost(id: string | null, _prev: FormState, form: FormDa
   if (!parsed.success) return { errors: parsed.error.flatten().fieldErrors };
 
   const post = id
-    ? await db.post.update({ where: { id }, data: parsed.data })
-    : await db.post.create({ data: parsed.data });
+    ? await getDb().post.update({ where: { id }, data: parsed.data })
+    : await getDb().post.create({ data: parsed.data });
 
   updateTag("posts"); // Home dan Blog langsung menampilkan perubahan
   redirect(`/studio/posts/${post.id}`);

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { deleteEducation, saveEducation } from "@/actions/content";
 import { DeleteButton, EditForm, Field } from "@/components/studio/edit-form";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { period } from "@/lib/format";
 import { parseRecordId } from "@/lib/record-id";
 import { requireOwner } from "@/lib/session";
@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Edit school" };
 async function EditEducation({ params }: PageProps<"/studio/education/[id]">) {
   await requireOwner();
   const id = parseRecordId((await params).id);
-  const school = id ? await db.education.findUnique({ where: { id } }) : null;
+  const school = id ? await getDb().education.findUnique({ where: { id } }) : null;
   if (id && !school) notFound();
-  const position = school?.position ?? (await db.education.count()) + 1;
+  const position = school?.position ?? (await getDb().education.count()) + 1;
   return (
     <EditForm
       key={id}

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { deleteExperience, saveExperience } from "@/actions/content";
 import { DeleteButton, EditForm, Field } from "@/components/studio/edit-form";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { period } from "@/lib/format";
 import { parseRecordId } from "@/lib/record-id";
 import { requireOwner } from "@/lib/session";
@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Edit role" };
 async function EditExperience({ params }: PageProps<"/studio/experience/[id]">) {
   await requireOwner();
   const id = parseRecordId((await params).id);
-  const job = id ? await db.experience.findUnique({ where: { id } }) : null;
+  const job = id ? await getDb().experience.findUnique({ where: { id } }) : null;
   if (id && !job) notFound();
-  const position = job?.position ?? (await db.experience.count()) + 1;
+  const position = job?.position ?? (await getDb().experience.count()) + 1;
   return (
     <EditForm
       key={id}

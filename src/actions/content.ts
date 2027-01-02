@@ -3,7 +3,7 @@ import { Prisma } from "@prisma/client";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import {
   certificationSchema,
   educationSchema,
@@ -41,7 +41,7 @@ async function attachImage(tx: Tx, images: Images) {
 /** Menjalankan penyimpanan dan menerjemahkan error yang bisa diperbaiki pemilik */
 async function write(run: (tx: Tx) => Promise<unknown>, imageField: string): Promise<FormState> {
   try {
-    await db.$transaction(run);
+    await getDb().$transaction(run);
     return { saved: Date.now() };
   } catch (error) {
     if (error instanceof ImageMissing) {
@@ -74,7 +74,7 @@ export async function savePost(id: string | null, _: FormState, form: FormData):
 
 export async function deletePost(id: string) {
   await requireOwner();
-  await db.post.deleteMany({ where: { id: z.uuid().parse(id) } });
+  await getDb().post.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("posts");
   redirect("/studio");
 }
@@ -103,7 +103,7 @@ export async function saveProject(id: string | null, _: FormState, form: FormDat
 
 export async function deleteProject(id: string) {
   await requireOwner();
-  await db.project.deleteMany({ where: { id: z.uuid().parse(id) } });
+  await getDb().project.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("projects");
   redirect("/studio/projects");
 }
@@ -125,7 +125,7 @@ export async function saveExperience(id: string | null, _: FormState, form: Form
 
 export async function deleteExperience(id: string) {
   await requireOwner();
-  await db.experience.deleteMany({ where: { id: z.uuid().parse(id) } });
+  await getDb().experience.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("experiences");
   redirect("/studio/experience");
 }
@@ -147,7 +147,7 @@ export async function saveEducation(id: string | null, _: FormState, form: FormD
 
 export async function deleteEducation(id: string) {
   await requireOwner();
-  await db.education.deleteMany({ where: { id: z.uuid().parse(id) } });
+  await getDb().education.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("educations");
   redirect("/studio/education");
 }
@@ -169,7 +169,7 @@ export async function saveCertification(id: string | null, _: FormState, form: F
 
 export async function deleteCertification(id: string) {
   await requireOwner();
-  await db.certification.deleteMany({ where: { id: z.uuid().parse(id) } });
+  await getDb().certification.deleteMany({ where: { id: z.uuid().parse(id) } });
   updateTag("certifications");
   redirect("/studio/certifications");
 }

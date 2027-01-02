@@ -6,6 +6,7 @@ import { APIError, createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
+import { cache } from "react";
 import { z } from "zod";
 
 const ownerEmail = (process.env.OWNER_EMAIL ?? "").trim().toLowerCase();
@@ -43,27 +44,31 @@ const devLogin = {
   },
 } satisfies BetterAuthPlugin;
 
-export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
-  secret: process.env.BETTER_AUTH_SECRET,
-  database: new Pool({
-    connectionString: process.env.DATABASE_URL,
-    options: "-c search_path=auth",
-  }),
-  advanced: { database: { generateId: "uuid" } },
-  socialProviders: googleEnabled
-    ? { google: { clientId: GOOGLE_CLIENT_ID!, clientSecret: GOOGLE_CLIENT_SECRET! } }
-    : {},
-  onAPIError: { errorURL: "/login" },
-  databaseHooks: {
-    user: {
-      create: {
-        before: async (user) => {
-          if (!isOwner(user.email)) throw new APIError("FORBIDDEN", { message: "Not the owner" });
-          return { data: user };
+/** Dibuat per request, dengan alasan yang sama seperti getDb() */
+export const getAuth = cache(() =>
+  betterAuth({
+    baseURL: process.env.BETTER_AUTH_URL,
+    secret: process.env.BETTER_AUTH_SECRET,
+    database: new Pool({
+      connectionString: process.env.DATABASE_URL,
+      options: "-c search_path=auth",
+      maxUses: 1, // lihat getDb()
+    }),
+    advanced: { database: { generateId: "uuid" } },
+    socialProviders: googleEnabled
+      ? { google: { clientId: GOOGLE_CLIENT_ID!, clientSecret: GOOGLE_CLIENT_SECRET! } }
+      : {},
+    onAPIError: { errorURL: "/login" },
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => {
+            if (!isOwner(user.email)) throw new APIError("FORBIDDEN", { message: "Not the owner" });
+            return { data: user };
+          },
         },
       },
     },
-  },
-  plugins: [passkey({ rpName: "Studio" }), devLogin, nextCookies()],
-});
+    plugins: [passkey({ rpName: "Studio" }), devLogin, nextCookies()],
+  }),
+);

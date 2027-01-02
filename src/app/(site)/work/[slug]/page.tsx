@@ -10,11 +10,6 @@ import { neighbors } from "@/lib/neighbors";
 import { getCurrentYear, getProject, getProjects } from "@/lib/queries";
 import { mediaUrl } from "@/lib/storage";
 
-// Alamat baru dirender utuh sebelum dijawab, supaya yang tidak ada mendapat kode 404
-export const ensureStatic = "navigation";
-// Seluruh isi halaman bergantung pada slug, jadi tidak ada kerangka yang bisa tampil lebih dulu
-export const instant = false;
-
 export async function generateStaticParams() {
   const projects = await getProjects();
   // Next.js menolak daftar kosong. Tanda ini berakhir di notFound().

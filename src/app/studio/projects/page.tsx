@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Item } from "@/components/studio/item";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { period } from "@/lib/format";
 import { STATUSES } from "@/lib/forms";
 import { requireOwner } from "@/lib/session";
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Projects" };
 
 async function Projects() {
   await requireOwner();
-  const projects = await db.project.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  const projects = await getDb().project.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   return (
     <>
       <div className="bar">

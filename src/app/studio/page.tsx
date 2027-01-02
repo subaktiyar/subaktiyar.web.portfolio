@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Item } from "@/components/studio/item";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { shortDate } from "@/lib/format";
 import { requireOwner } from "@/lib/session";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: { absolute: "Posts · Studio" } };
 
 async function Posts() {
   await requireOwner();
-  const posts = await db.post.findMany({
+  const posts = await getDb().post.findMany({
     orderBy: [{ publishedOn: { sort: "desc", nulls: "first" } }, { id: "desc" }],
     select: { id: true, title: true, summary: true, tag: true, publishedOn: true },
   });

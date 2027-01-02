@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Item } from "@/components/studio/item";
 import { Loading } from "@/components/studio/loading";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { period } from "@/lib/format";
 import { requireOwner } from "@/lib/session";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Education" };
 
 async function Education() {
   await requireOwner();
-  const schools = await db.education.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
+  const schools = await getDb().education.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   return (
     <>
       <div className="bar">
