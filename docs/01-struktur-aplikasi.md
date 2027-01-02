@@ -296,6 +296,7 @@ STUDIO_DEV_PASSCODE=""           # hanya berlaku saat `npm run dev`
 S3_ENDPOINT=""                   # https://<account-id>.r2.cloudflarestorage.com
 S3_REGION="auto"
 S3_BUCKET=""
+S3_PREFIX=""                     # folder di bucket: development atau images
 S3_ACCESS_KEY_ID=""
 S3_SECRET_ACCESS_KEY=""
 NEXT_PUBLIC_MEDIA_URL=""         # https://media.domain-anda

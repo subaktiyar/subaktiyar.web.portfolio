@@ -11,6 +11,9 @@ const {
   NEXT_PUBLIC_MEDIA_URL,
 } = process.env;
 
+/** Folder milik lingkungan ini, misalnya "development/". Kunci lengkapnya disimpan di database. */
+export const keyPrefix = `${process.env.S3_PREFIX || "media"}/`;
+
 export const storageReady = Boolean(Bucket && accessKeyId && secretAccessKey && NEXT_PUBLIC_MEDIA_URL);
 
 let client: S3Client | undefined;

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { IMAGE_TYPES, MAX_IMAGE_BYTES, type ImageType, type StudioImage } from "@/lib/images";
 import { requireOwner } from "@/lib/session";
-import { mediaUrl, readObject, signUpload } from "@/lib/storage";
+import { keyPrefix, mediaUrl, readObject, signUpload } from "@/lib/storage";
 
 const fileInput = z.object({
   name: z.string().min(1).max(200),
@@ -16,7 +16,7 @@ const fileInput = z.object({
 export async function createUpload(file: z.input<typeof fileInput>) {
   await requireOwner();
   const { name, type, size } = fileInput.parse(file);
-  const storageKey = `media/${randomUUID()}.${IMAGE_TYPES[type]}`;
+  const storageKey = `${keyPrefix}${randomUUID()}.${IMAGE_TYPES[type]}`;
   const uploadUrl = await signUpload(storageKey, type, size);
   const { id } = await db.media.create({
     data: { storageKey, originalName: name, mimeType: type, sizeBytes: size },
