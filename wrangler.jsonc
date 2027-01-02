@@ -1,0 +1,42 @@
+{
+  // Satu aplikasi, dua Worker: portfolio-development dan portfolio-production.
+  // Selalu pilih environment: --env development atau --env production.
+  // Langkah lengkap: docs/04-deployment.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Variabel yang diisi lewat dashboard tidak dihapus saat deploy
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"] }],
+  // Binding tidak diwarisi dari atas, jadi ditulis lengkap di tiap environment
+  "env": {
+    "development": {
+      "vars": { "S3_REGION": "auto", "S3_BUCKET": "portfolio-media", "S3_PREFIX": "development" },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-development" }],
+      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "portfolio-development-cache" }],
+      "images": { "binding": "IMAGES" },
+      "durable_objects": {
+        "bindings": [
+          { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+          { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+        ],
+      },
+    },
+    "production": {
+      "vars": { "S3_REGION": "auto", "S3_BUCKET": "portfolio-media", "S3_PREFIX": "images" },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "portfolio-production" }],
+      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "portfolio-production-cache" }],
+      "images": { "binding": "IMAGES" },
+      "durable_objects": {
+        "bindings": [
+          { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+          { "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+        ],
+      },
+    },
+  },
+}
