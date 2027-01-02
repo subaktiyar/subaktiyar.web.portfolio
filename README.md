@@ -42,4 +42,4 @@ Buka `/login` saat `npm run dev`, lalu pakai passcode dari `STUDIO_DEV_PASSCODE`
 
 Sudah ada: Home, About, Blog, Work, halaman detail post dan proyek, Resume (cetak ATS, PDF, Markdown), login, studio, dan unggah gambar.
 
-Sebelum online: isi `BETTER_AUTH_URL` dengan domain situs saat build, karena dipakai untuk sitemap dan pratinjau link. Siapkan juga Google OAuth dan bucket R2.
+Sebelum online: isi `BETTER_AUTH_URL` dengan domain situs saat build, karena dipakai untuk sitemap dan pratinjau link. Siapkan juga Google OAuth dan bucket R2. Langkah lengkap ada di [docs/04-deployment.md](docs/04-deployment.md).
