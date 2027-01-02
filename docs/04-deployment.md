@@ -31,8 +31,10 @@ npx wrangler r2 bucket create portfolio-production-cache
 | :-- | :-- | :-- |
 | Production branch | `development` | `main` |
 | Preview builds | mati | mati |
-| Build command | `npx opennextjs-cloudflare build --env development` | `npx opennextjs-cloudflare build --env production` |
-| Deploy command | `npx opennextjs-cloudflare deploy --env development` | `npx opennextjs-cloudflare deploy --env production` |
+| Build command | `npx --no opennextjs-cloudflare build --env development` | `npx --no opennextjs-cloudflare build --env production` |
+| Deploy command | `npx --no opennextjs-cloudflare deploy --env development` | `npx --no opennextjs-cloudflare deploy --env production` |
+
+Jangan hapus `--no`. Nama `opennextjs-cloudflare` di npm dimiliki orang lain. Di branch yang belum memasang OpenNext, `npx` tanpa `--no` bisa mengunduh dan menjalankan paket itu dengan akses ke variabel build.
 
 3. Isi variabel. Variabel build dan runtime disimpan di dua tempat berbeda, dan tidak saling terbaca:
 
